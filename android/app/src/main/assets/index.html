@@ -1,0 +1,864 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pratigya 2027</title>
+<meta name="claude:search" content="A personal study app for Senior Data Engineer interview prep through 2027. It opens on an off-white hero where dragging a finger paints gooey ink blobs that reveal colourful ink clouds behind a giant black wordmark. Inside: a day-by-day roadmap from zero, SQL, Spark, streaming, GCP and AI lessons, worst-to-best interview drills, debugging playbooks, a focus timer, a Gemini coach, and a personal vow page.">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800;900&display=swap" rel="stylesheet" />
+<style>
+:root{--bg:#f4f4f2;--ink:#0d0d0d;--muted:#8a8a88;
+--abg:#f4f4f2;--card:#fff;--aink:#0d0d0d;--mut:#6b6b69;--line:#e4e4e1;--soft:#ececea;--blue:#2340ff;--pink:#e5177a;--orange:#f26a00;--bar:rgba(244,244,242,.82)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--abg:#0b0b0c;--card:#17171a;--aink:#f2f2f0;--mut:#9a9a98;--line:#29292c;--soft:#222226;--blue:#6f86ff;--pink:#ff5aa5;--orange:#ff9a45;--bar:rgba(11,11,12,.82)}}
+:root[data-theme=dark]{--abg:#0b0b0c;--card:#17171a;--aink:#f2f2f0;--mut:#9a9a98;--line:#29292c;--soft:#222226;--blue:#6f86ff;--pink:#ff5aa5;--orange:#ff9a45;--bar:rgba(11,11,12,.82)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Inter Tight",system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{position:relative;width:100%;height:100vh;height:100svh;overflow:hidden;background:var(--bg);cursor:none}
+.word{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-weight:900;letter-spacing:-0.045em;line-height:0.8;white-space:nowrap;user-select:none;pointer-events:none}
+.word span{display:inline-block}
+.word--base{color:var(--ink);z-index:1}
+.baseline{display:inline-block;width:0;height:0;vertical-align:baseline}
+#reveal{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.ui{position:absolute;z-index:4;font-size:13px;line-height:1.25}
+.top-left{top:26px;left:30px;max-width:280px}
+.top-left .eyebrow{font-size:10px;color:var(--muted);margin-bottom:8px;letter-spacing:.02em}
+.top-left p{font-weight:500;color:#3a3a3a}
+.pill{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:7px 12px 7px 14px;background:var(--ink);color:#fff;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;cursor:none;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.pill:hover{transform:translateX(3px)}
+.pill svg{width:8px;height:8px}
+.nav{top:26px;right:30px;list-style:none}
+.nav li{display:flex;align-items:center;gap:8px;margin-bottom:3px}
+.nav li i{display:inline-block;width:14px;height:6px;border-radius:3px;background:#cfcfcc;transition:background .3s,width .3s}
+.nav a{color:#555;text-decoration:none;cursor:none;transition:color .3s}
+.nav li:hover i{background:var(--ink);width:20px}
+.nav li:hover a{color:var(--ink)}
+.bottom-left{bottom:24px;left:30px;font-size:10px;color:var(--muted)}
+.bottom-right{bottom:24px;right:30px;font-size:10px;color:var(--muted)}
+.bottom-left a{color:inherit;text-decoration:none}
+.scroll-dash{display:inline-block;width:18px;height:3px;background:#bdbdba;border-radius:2px;vertical-align:middle;margin-right:8px}
+.bg-video{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.cursor{position:fixed;z-index:10;top:0;left:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--ink);mix-blend-mode:difference;filter:invert(1);pointer-events:none;transition:width .25s,height .25s,margin .25s}
+.cursor.big{width:34px;height:34px;margin:-17px 0 0 -17px}
+@media (max-width:640px){.top-left{top:18px;left:16px;max-width:200px}.nav{top:18px;right:16px}.bottom-left{left:16px}.bottom-right{right:16px}.hero,.pill,.nav a{cursor:auto}.cursor{display:none}}
+@media (hover:none){.hero,.pill,.nav a{cursor:auto}.cursor{display:none}}
+</style>
+<section class="hero" id="hero">
+  <h1 class="word word--base" id="wordBase"><span>PRATIGYA</span><i class="baseline" id="baseline"></i></h1>
+  <canvas id="reveal"></canvas>
+  <div class="ui top-left">
+    <div class="eyebrow">Sr Data Eng ©27</div>
+    <p>Where stale reels get brushed<br/>under a carpet.</p>
+    <a class="pill" href="#today" id="startBtn">Start today
+      <svg viewBox="0 0 8 8"><path d="M2 1l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+    </a>
+  </div>
+  <ul class="ui nav">
+    <li><i></i><a href="#path">Path</a></li>
+    <li><i></i><a href="#why">Why</a></li>
+    <li><i></i><a href="#drills">Drill</a></li>
+  </ul>
+  <div class="ui bottom-left"><a href="#today"><span class="scroll-dash"></span>Browse</a></div>
+  <div class="ui bottom-right">Roam to unveil</div>
+  <video id="bgVideo" class="bg-video" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261019_164212_f2ea9659-cd8a-4e4a-a4ea-d20479d1011d.mp4" muted playsinline crossorigin="anonymous" preload="auto" autoplay></video>
+  <video id="bgVideo2" class="bg-video" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261019_164212_f2ea9659-cd8a-4e4a-a4ea-d20479d1011d.mp4" muted playsinline crossorigin="anonymous" preload="auto"></video>
+</section>
+<div class="cursor" id="cursor"></div>
+
+<style>
+#app{position:fixed;inset:0;z-index:20;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--abg);color:var(--aink);font-size:16px;line-height:1.5;transform:translateY(102%);transition:transform .55s cubic-bezier(.2,.8,.2,1);padding:env(safe-area-inset-top) 0 calc(92px + env(safe-area-inset-bottom))}
+#app.on{transform:none}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:26px 0 10px}
+.big{font-size:36px;font-weight:900;letter-spacing:-.035em;line-height:1.02}
+.sub{color:var(--mut);font-size:14px;margin-top:4px}
+.ico{width:40px;height:40px;border-radius:50%;border:0;background:var(--card);color:var(--aink);display:grid;place-items:center;flex:none;cursor:pointer}
+.ico svg{width:18px;height:18px}
+.card{background:var(--card);border-radius:22px;padding:18px;margin:12px 0}
+.h3{font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.lbl{font-size:13px;color:var(--mut);font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--aink);color:var(--abg);font:700 15px/1 "Inter Tight",sans-serif;cursor:pointer}
+.btn.ghost{background:var(--soft);color:var(--aink)}
+.btn:focus-visible,.ico:focus-visible,.seg button:focus-visible,.row:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.row{display:flex;align-items:center;gap:12px;width:100%;padding:14px 0;border:0;border-top:1px solid var(--line);background:none;color:inherit;text-align:left;font:inherit;cursor:pointer}
+.row:first-child{border-top:0}
+.row .t{flex:1;font-weight:600}
+.chk{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center}
+.chk.on{background:var(--aink);border-color:var(--aink)}
+.chk.on::after{content:"";width:9px;height:5px;border:2.5px solid var(--abg);border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.chev{color:var(--mut);flex:none}
+.bar{height:8px;border-radius:4px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--aink);border-radius:4px}
+pre{background:var(--soft);border-radius:14px;padding:14px;overflow-x:auto;font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:10px 0;white-space:pre}
+input,textarea,select{width:100%;font:16px "Inter Tight",sans-serif;color:var(--aink);background:var(--soft);border:1px solid transparent;border-radius:14px;padding:12px 14px}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--blue)}
+textarea{min-height:90px;resize:vertical}
+.small{font-size:13px;color:var(--mut)}
+.seg{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:999px;overflow-x:auto;margin:6px 0 4px}
+.seg button{flex:1;min-height:38px;border:0;border-radius:999px;background:none;color:var(--mut);font:700 14px "Inter Tight",sans-serif;white-space:nowrap;padding:0 12px;cursor:pointer}
+.seg button.on{background:var(--card);color:var(--aink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--mut)}
+#tabs{position:fixed;left:0;right:0;bottom:0;z-index:25;display:none;grid-template-columns:repeat(5,1fr);background:var(--bar);backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+#tabs.on{display:grid}
+#tabs a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;color:var(--mut);text-decoration:none;font-size:11px;font-weight:700;min-height:48px}
+#tabs a.on{color:var(--aink)}
+#tabs svg{width:24px;height:24px}
+</style>
+<main id="app"><div class="wrap" id="view"></div></main>
+<nav id="tabs">
+ <a href="#today" data-t="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Today</a>
+ <a href="#path" data-t="path"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20c0-6 14-4 14-10a4 4 0 0 0-8 0"/><circle cx="5" cy="20" r="1.5"/><circle cx="11" cy="10" r="1.5"/></svg>Path</a>
+ <a href="#drills" data-t="drills"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h13"/></svg>Drills</a>
+ <a href="#coach" data-t="coach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.2 5.6L20 11l-5.8 2.4L12 19l-2.2-5.6L4 11l5.8-2.4z"/></svg>Coach</a>
+ <a href="#why" data-t="why"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Why</a>
+</nav>
+
+<style>
+#shade{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .3s}
+#shade.on{opacity:1;pointer-events:auto}
+#sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;max-height:92vh;overflow-y:auto;background:var(--abg);color:var(--aink);border-radius:26px 26px 0 0;transform:translateY(105%);transition:transform .45s cubic-bezier(.2,.8,.2,1);padding:10px 0 calc(28px + env(safe-area-inset-bottom));font-size:16px;line-height:1.55}
+#sheet.on{transform:none}
+#sheet .grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 6px}
+#sheet .wrap{max-width:680px}
+.sec{margin-top:18px}
+.sec h4{font-size:13px;font-weight:800;color:var(--mut);margin-bottom:6px}
+.ans{border-radius:18px;padding:14px 16px;margin:10px 0;background:var(--card);border:2px solid transparent}
+.ans.w{border-color:var(--orange)}.ans.a{border-color:var(--blue)}.ans.b{border-color:var(--pink)}
+.ans b{display:block;font-size:13px;margin-bottom:4px}
+.ans.w b{color:var(--orange)}.ans.a b{color:var(--blue)}.ans.b b{color:var(--pink)}
+</style>
+<div id="shade"></div>
+<div id="sheet" role="dialog" aria-modal="true"><div class="grab"></div><div class="wrap" id="sheetBody"></div></div>
+
+<script>
+const PHASES = [
+{id:'shunya',name:'Shunya',en:'Reset',from:'2026-12-14',to:'2026-12-31',goal:'Measure honestly, fix the resume, sign the vow.',L:[
+{t:'Baseline yourself',z:'Measure before you learn. Do one honest 60-minute mock: 2 SQL problems, 1 Spark question, 1 small design and 1 behavioral question. Give each a score from 1 to 5. That score sheet is your map, and the gaps decide what you study first.',s:'Seniors don\'t study everything equally. They find the 20% of gaps behind 80% of rejections and fix those first.',q:'Walk me through the most complex pipeline you own, end to end.',x:'Starting with tool names. Start with the business problem, the data volume and what broke.'},
+{t:'Fix the resume before anything else',z:'Your resume is what gets you in the door. Make Deutsche Bank your current role. Put GCP, BigQuery, Kafka, Airflow and PySpark in the skills list and also inside your bullets. Write every bullet as an action verb + what you built + scale + result.',c:`Weak:   Worked on data pipelines using Spark.
+Strong: Rebuilt a PySpark batch pipeline processing 2 TB/day
+        on Dataproc; cut runtime 3h → 45m and compute cost 38%
+        by fixing skewed joins and file sizing.
+(sample numbers — use your real ones)`,s:'Senior bullets show ownership and decisions: chose, designed, led the migration, set the standard. Add one AI-era bullet. Moving Gemini calls onto an internal LLM gateway is exactly that kind of story.',q:'Tell me about yourself, in 90 seconds: current role, then 2 wins with numbers, then why this company.',x:'Claiming years you can\'t defend. Interviewers check dates. Sell your scope and impact instead of a number.'},
+{t:'What "senior" actually means',z:'Mid-level engineers finish tasks. Senior engineers own outcomes. They turn vague asks into designs, choose trade-offs, unblock other people and keep systems healthy.',d:`MID:    "I built the DAG."
+SENIOR: "I saw 40% of our cost came from re-scanning raw data,
+         proposed incremental models, got buy-in, and rolled
+         it out to 3 teams."`,s:'Every answer in every round should show scale, a trade-off, ownership and what you would do differently.',q:'Tell me about a technical decision you made that you would reverse today.',x:'Saying "we" for everything. Say "I" for your part, clearly.'}
+]},
+{id:'neev',name:'Neev',en:'Foundation',from:'2027-01-01',to:'2027-01-31',goal:'SQL and Python until they feel boring.',L:[
+{t:'SQL runs in a different order than you write it',z:'You write SELECT first, but the database reads FROM first. Knowing the real order explains most "why does this error?" moments, like why you can\'t use a SELECT alias inside WHERE.',d:`FROM / JOIN → WHERE → GROUP BY → HAVING
+   → SELECT → window functions → DISTINCT
+   → ORDER BY → LIMIT`,s:'Window functions run after GROUP BY. To filter on a window result you need a subquery, a CTE or QUALIFY (BigQuery, Snowflake and Databricks support it).',q:'Why does WHERE rn = 1 fail right after ROW_NUMBER() in the same SELECT?',x:'Filtering in HAVING when it belongs in WHERE. HAVING aggregates rows you were about to throw away anyway.'},
+{t:'Window functions: the #1 SQL topic',z:'A window function looks at a "window" of related rows without collapsing them. GROUP BY gives one row per group. A window keeps every row and adds a calculated column.',c:`-- latest record per customer (dedup pattern)
+SELECT * FROM (
+  SELECT *, ROW_NUMBER() OVER (
+    PARTITION BY customer_id ORDER BY updated_at DESC) AS rn
+  FROM customers_raw
+) WHERE rn = 1;
+
+-- running total and previous value
+SELECT day, revenue,
+  SUM(revenue) OVER (ORDER BY day) AS running_total,
+  LAG(revenue)  OVER (ORDER BY day) AS prev_day
+FROM daily_sales;`,s:'Know ROW_NUMBER vs RANK vs DENSE_RANK on ties. Know frame clauses, such as ROWS BETWEEN 6 PRECEDING AND CURRENT ROW for a 7-day moving average. Know that an ORDER BY with no frame defaults to RANGE UNBOUNDED PRECEDING.',q:'Top 3 products by revenue in each category, ties included.',x:'Using ROW_NUMBER when the question says "ties included". That\'s DENSE_RANK.'},
+{t:'Gaps and islands',z:'"Find the streak" questions, like consecutive login days or unbroken sessions. The trick: date minus row number stays constant inside a streak.',c:`WITH d AS (
+  SELECT DISTINCT user_id, login_date FROM logins),
+g AS (
+  SELECT user_id, login_date,
+    DATE_SUB(login_date, INTERVAL ROW_NUMBER() OVER (
+      PARTITION BY user_id ORDER BY login_date) DAY) AS grp
+  FROM d)
+SELECT user_id, MIN(login_date) AS start_day, COUNT(*) AS streak
+FROM g GROUP BY user_id, grp
+HAVING COUNT(*) >= 3;`,s:'Mention the DISTINCT step without being asked: two logins on the same day break the trick. Interviewers notice that.',q:'Find users who logged in on at least 3 consecutive days.',x:'Forgetting to dedup, or a chain of LAG and CASE that breaks on long streaks.'},
+{t:'Joins without surprises',z:'Joins multiply rows. If one side has duplicates on the key, your totals quietly inflate. This is called fan-out.',d:`orders (1 row)  ⋈  payments (3 rows for same order)
+  → 3 rows → SUM(order_amount) is 3× too big`,s:'Use semi-joins (EXISTS) when you only need to filter. Use anti-joins (NOT EXISTS, or LEFT JOIN … IS NULL) for "missing". Never use NOT IN on a nullable column: one NULL makes it return nothing.',q:'Find customers who never placed an order. Give two ways, and say which one is safer.',x:'NOT IN (SELECT customer_id FROM orders) when customer_id can be NULL.'},
+{t:'SQL that is cheap and fast',z:'In warehouses like BigQuery you pay for the bytes you read. Read fewer columns and fewer partitions, and read them fewer times.',s:'Filter on the partition column with constants so partitions get pruned. Cluster on columns you filter by a lot. Avoid SELECT *. Pre-aggregate with incremental models. Use APPROX_COUNT_DISTINCT when an exact count isn\'t needed. Read the query plan to find the slowest stage.',q:'A query scans 4 TB every day, but the dashboard only shows the last 7 days. Fix it.',x:'Wrapping the partition column in a function so the engine can\'t prune partitions any more.'},
+{t:'Python for data engineers',z:'You need clean Python, not competitive programming. The core is lists, dicts, sets, generators, streaming files, exceptions, type hints and small functions you can test.',c:`# stream a huge file without loading it
+def read_events(path):
+    with open(path) as f:
+        for line in f:
+            yield json.loads(line)
+
+# top-k with a heap: O(n log k)
+import heapq
+top = heapq.nlargest(10, counts.items(), key=lambda kv: kv[1])`,s:'Coding rounds for senior DE roles usually sit at easy to medium: hashmaps, two pointers, sliding window, intervals, heaps and log parsing. Do about 60 targeted problems, not 500.',q:'Merge overlapping time intervals of user sessions.',x:'Reading a 20 GB file with .read() or pandas in one go.'},
+{t:'Testing data code',z:'Data bugs are silent. Tests catch them before stakeholders do. Unit-test your transformations with tiny DataFrames, and check the data with assertions inside the pipeline.',c:`def test_dedup_keeps_latest(spark):
+    df = spark.createDataFrame(
+        [(1, "a", 1), (1, "b", 2)], ["id", "val", "ts"])
+    out = dedup_latest(df).collect()
+    assert out == [Row(id=1, val="b", ts=2)]`,s:'The test pyramid for data: unit tests on transforms, contract tests on schemas, and data-quality checks at run time (not null, unique, accepted ranges, freshness, row-count changes).',q:'How do you test a pipeline whose input changes every day?',x:'Only testing on production data after you deploy.'}
+]},
+{id:'engine',name:'Engine',en:'Spark & distributed systems',from:'2027-02-01',to:'2027-02-28',goal:'Explain exactly what Spark does with your code.',L:[
+{t:'How Spark actually runs your code',z:'Your code is a recipe. The driver turns it into a plan (a DAG) and cuts it into stages wherever data has to move between machines (a shuffle). Then it sends tasks, one per partition, to the executors.',d:`Driver ──plan──▶ DAG
+  Stage 1 (read, filter, map)   ← narrow, no data movement
+       │  SHUFFLE (groupBy / join)
+  Stage 2 (aggregate, write)
+Executors run tasks:  1 task = 1 partition`,s:'Transformations are lazy. Actions (count, write, collect) start jobs. Performance comes down to shuffles, partition counts and skew.',q:'What happens between calling df.groupBy("k").count().write… and files landing in storage?',x:'Calling .count() to debug in production. Every action recomputes the whole lineage unless it is cached.'},
+{t:'Narrow vs wide transformations',z:'Narrow: each output partition needs only one input partition (filter, map, select). Wide: it needs data from many partitions (groupBy, join, distinct, repartition). That is a shuffle: data is written to disk and sent over the network.',s:'Cut shuffles: filter and select columns early, pre-aggregate before joins, broadcast small tables and skip repartitions you don\'t need.',q:'Why is distinct() expensive, and what would you use instead on a very large dataset?',x:'Thinking more partitions is always faster. Too many means scheduling overhead and tiny files.'},
+{t:'Spark join strategies',z:'Spark chooses how to join. A broadcast hash join copies the small table to every executor, so nothing shuffles. A sort-merge join shuffles both sides by key, sorts them and merges. It is the default for big × big.',d:`small dim (≈10–100 MB) ── broadcast ──▶ every executor
+   ⇒ the big fact table never shuffles`,s:'Use broadcast hints when statistics are wrong. Check the physical plan with explain(). Bucket tables you join big × big over and over. AQE can switch to a broadcast join at run time when one side turns out small.',q:'You join a 2 TB fact table with a 50 MB dimension and it takes an hour. Why, and what fixes it?',x:'Broadcasting a table that is too big, which runs the driver or executors out of memory.'},
+{t:'Data skew',z:'Skew means one key has far more rows than the others, such as "null" or one giant customer. One task gets 90% of the work while 199 others wait.',d:`task time:  ▇ ▇ ▇ ▇ ▇ ▇ ▇ ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
+                            ↑ one straggler = skew`,s:'Spot it in the Spark UI: max task time is far above the median. Fixes: turn on AQE skew join, salt the hot keys (add a random 0..N and explode the other side), handle hot keys separately, or filter out null keys before the join.',q:'One task out of 400 runs for 50 minutes; the rest finish in 1. Walk me through it.',x:'Adding executors to fix skew. The slow task stays just as slow.'},
+{t:'Partitions, files and the small-files problem',z:'Every output partition writes at least one file. Thousands of tiny files make reads slow and the metadata heavy.',s:'Aim for files of about 128 MB to 1 GB. repartition(n) does a full shuffle, which is good for balancing. coalesce(n) merges without a shuffle, which is good for shrinking but can leave tasks uneven. For tables, run compaction (Iceberg rewrite_data_files, Delta OPTIMIZE).',q:'Your job writes 200,000 files a day. What does that cost you, and how do you fix it?',x:'partitionBy on a high-cardinality column like user_id.'},
+{t:'Memory and OOM',z:'Executor memory is split between execution (shuffles, joins, sorts) and storage (cache). When data doesn\'t fit, Spark spills to disk. When it can\'t spill, the executor dies with an out-of-memory (OOM) error.',s:'Driver OOM usually comes from collect(), toPandas() or broadcasting something huge. Executor OOM comes from skew, oversized partitions, explode() blow-ups or heavy UDF objects. Fix the shape of the data before you add memory.',q:'Driver OOM vs executor OOM: how do you tell them apart, and how do you fix each?',x:'Doubling executor memory as your first move.'},
+{t:'AQE, caching and UDFs',z:'Adaptive Query Execution re-plans a query while it runs, using the real data sizes. It merges small shuffle partitions, switches join types and splits skewed partitions.',s:'Cache only data you reuse more than once, and unpersist it afterwards. Prefer built-in functions to Python UDFs. When you do need a UDF, use a pandas (vectorised) UDF.',q:'When does caching make a job slower?',x:'Caching everything "for speed" and pushing out the data that mattered.'},
+{t:'Distributed systems you must speak',z:'Data gets split (partitioning) and copied (replication). Machines fail, networks lag and messages arrive twice. Good pipelines assume all three will happen.',s:'Be fluent in these: idempotency (a rerun gives the same result); exactly-once as an end-to-end property (replayable source + idempotent or transactional sink); CAP in practice; backpressure; and at-least-once + dedup as the practical default.',q:'Make a daily job safe to rerun three times by accident.',x:'Using INSERT INTO for daily loads, which duplicates rows on every rerun. Overwrite the partition or use MERGE.'}
+]},
+{id:'model',name:'Model',en:'Modeling & lakehouse',from:'2027-03-01',to:'2027-03-31',goal:'Design tables people trust.',L:[
+{t:'Grain first: the star schema',z:'A fact table records events (orders, clicks) along with their numbers. Dimension tables describe them (customer, product, date). Decide the grain first: what does one row mean?',d:`            dim_date
+               │
+ dim_customer ─ fact_order_lines ─ dim_product
+               │
+            dim_store
+ grain: one row per order line`,s:'The senior vocabulary: conformed dimensions across marts, surrogate keys, degenerate dimensions, factless facts and late-arriving dimensions.',q:'Model a ride-hailing app\'s trips for analytics.',x:'Mixing two grains (order header and order line) in one fact table.'},
+{t:'SCD Type 2 with MERGE',z:'Slowly Changing Dimensions keep history. Type 1 overwrites the old value. Type 2 keeps the old row, with valid_from and valid_to dates and a current flag.',c:`MERGE dim_customer t
+USING (
+  SELECT s.customer_id AS merge_key, s.* FROM stage s
+  UNION ALL
+  SELECT NULL, s.* FROM stage s
+  JOIN dim_customer d ON d.customer_id = s.customer_id
+   AND d.is_current AND d.row_hash <> s.row_hash
+) src
+ON t.customer_id = src.merge_key AND t.is_current
+WHEN MATCHED AND t.row_hash <> src.row_hash THEN
+  UPDATE SET is_current = FALSE, valid_to = CURRENT_TIMESTAMP()
+WHEN NOT MATCHED THEN
+  INSERT (customer_id, address, row_hash, valid_from, valid_to, is_current)
+  VALUES (src.customer_id, src.address, src.row_hash,
+          CURRENT_TIMESTAMP(), NULL, TRUE);`,s:'Explain the double-row trick. One copy of the source row closes the old version, and the copy with a NULL key inserts the new one, all in one atomic statement. Compare a hash of the tracked columns rather than each column.',q:'Implement SCD2 for customer address changes.',x:'Two separate statements with no transaction. A failure between them corrupts history.'},
+{t:'Kimball vs Data Vault vs One Big Table',z:'Three ways to organise a warehouse. Kimball builds star schemas for business users. Data Vault uses hubs, links and satellites for auditability across many sources. One Big Table (OBT) is one wide, denormalised table built for speed.',s:'Columnar warehouses make OBT cheap to read. Data Vault suits regulated banks, and your Deutsche Bank context makes that a good talking point. Kimball still wins for shared business definitions. A senior picks per layer, not by loyalty to one method.',q:'Which model would you choose for a bank\'s regulatory reporting, and why?',x:'Saying "normalisation is always best" for analytics.'},
+{t:'Lakehouse table formats',z:'A data lake is just files. A lakehouse adds a table layer (Apache Iceberg, Delta Lake or Hudi) that tracks which files belong to which version. That gives you ACID transactions, time travel and schema changes on cheap storage.',d:`catalog → metadata.json → manifest list → manifests → parquet files
+every commit = a new snapshot → time travel / rollback`,s:'Talking points for 2027: Iceberg\'s hidden partitioning and partition evolution, snapshot expiry, compaction, merge-on-read vs copy-on-write, and the choice of catalog. Many engines can read Iceberg: Spark, Flink, Trino, BigQuery and Snowflake.',q:'Why use Iceberg instead of plain Parquet folders?',x:'Never expiring snapshots, so storage and metadata grow forever.'},
+{t:'File formats',z:'Parquet and ORC store data by column, so reading 3 of 100 columns reads about 3% of the data. Avro stores data by row and carries its schema, which suits streaming and messages.',s:'Parquet row groups store min/max statistics, which let the engine skip data (predicate pushdown). Sort or cluster on your filter columns so those statistics are useful. Know the zstd vs snappy compression trade-off.',q:'When would you choose Avro over Parquet?',x:'Keeping CSV or JSON as your long-term storage format.'},
+{t:'Medallion layers',z:'Bronze is raw data as received. Silver is cleaned, deduplicated and typed. Gold is business-ready aggregates and models.',s:'Medallion is a convention, not an architecture. Explain the contract at each boundary, what can be replayed from bronze, the retention rules and where personal data gets masked.',q:'A bug corrupted silver for 10 days. How do you recover?',x:'Letting bronze change. Then you have nothing to replay from.'},
+{t:'Data quality and data contracts',z:'A data contract is an agreement with the team that produces the data: schema, meaning, freshness and quality rules. Quality checks enforce it at run time.',s:'Layer your checks: schema, volume (row count vs the 7-day average), freshness, uniqueness, referential integrity and distribution drift. For each check, decide whether it blocks the pipeline, quarantines rows or only alerts. Tools: dbt tests, Great Expectations or Soda, Dataplex data quality.',q:'An upstream team keeps breaking your pipeline with schema changes. Fix it for good.',x:'Alerts with no owner and no runbook. They turn into noise.'}
+]},
+{id:'flow',name:'Flow',en:'Streaming & CDC',from:'2027-04-01',to:'2027-04-30',goal:'Real-time without fear.',L:[
+{t:'Kafka from zero',z:'Kafka is a durable log. Producers append messages to a topic, and a topic is split into partitions. Each consumer group reads at its own position, called an offset.',d:`topic: payments
+ P0: [0][1][2][3][4]   group A @3, group B @1
+ P1: [0][1][2]
+ P2: [0][1][2][3]
+order is guaranteed only inside one partition`,s:'The message key decides ordering and skew. A group can use at most as many consumers as there are partitions. Senior topics: retention, log compaction (keep the latest per key), ISR with acks=all, and rebalancing.',q:'How do you guarantee all events for one account are processed in order?',x:'Expecting one global order across partitions.'},
+{t:'Delivery guarantees',z:'At-most-once can lose events. At-least-once can duplicate them. Exactly-once means each event affects the result exactly once.',s:'Exactly-once = a replayable source + checkpointed state + an idempotent or transactional sink. Kafka offers idempotent producers and transactions, and Flink and Spark have checkpoints. Sinks upsert by key or use two-phase commit. Most real systems run at-least-once + dedup by event_id.',q:'Design exactly-once from Kafka to BigQuery.',x:'Claiming exactly-once because "Kafka supports it" while the sink is a plain append.'},
+{t:'Event time, watermarks and windows',z:'Event time is when something happened. Processing time is when you saw it. Phones go offline, so events arrive late. A watermark means "I believe I have seen everything up to time T".',d:`event time →   10:00     10:05     10:10
+window         [10:00 – 10:05)
+watermark  =   max_event_time − 10 min
+late event (10:02 arriving at 10:20) → side output / update`,s:'Know tumbling, sliding and session windows, allowed lateness, emitting updates vs final results, and handling late data in batch by reprocessing the last N partitions.',q:'Count orders per 5 minutes when 3% of them arrive up to 1 hour late.',x:'Windowing on processing time and calling it accurate.'},
+{t:'CDC: capturing database changes',z:'Change Data Capture reads the database\'s change log (binlog or WAL) and streams the inserts, updates and deletes, with no heavy SELECT * every night.',d:`MySQL binlog → Debezium / Datastream → Kafka / Pub/Sub
+   → MERGE into lakehouse / BigQuery`,s:'Handle ordering per primary key, deletes (tombstones or soft deletes), schema changes, and the handoff from initial snapshot to stream. Use the outbox pattern when an app must publish events consistently with its database writes.',q:'Replicate a 2 TB Postgres table to BigQuery with under 5 minutes of lag.',x:'Polling on updated_at and missing hard deletes.'},
+{t:'Choosing a stream engine',z:'Spark Structured Streaming runs micro-batches and is great if you\'re already on Spark. Flink is true streaming with rich state and event-time support. Dataflow (Apache Beam) is managed on GCP, autoscales, and runs the same code for batch and stream.',s:'Choose by latency needs, state size, team skills and operating cost. Also say when NOT to stream: if the business acts hourly, a 15-minute batch is cheaper and simpler.',q:'The fraud team wants features within 2 seconds. Which stack, and why?',x:'Streaming by default because it sounds senior.'},
+{t:'Lag and backpressure',z:'Consumer lag is how far behind the newest message you are. Backpressure is a slow stage forcing everything upstream to slow down.',s:'Diagnose first: has the input rate gone up, has processing slowed, or are there too few partitions? Fixes: scale consumers up to the partition count, add partitions (mind key ordering), batch writes to the sink, fix the slow external call, use async I/O.',q:'Lag grows every evening at 8 PM and recovers by midnight. Diagnose it.',x:'Adding consumers beyond the partition count. The extras sit idle.'}
+]},
+{id:'cloud',name:'Cloud',en:'GCP + Gemini',from:'2027-05-01',to:'2027-05-31',goal:'Own GCP the way you own your laptop.',L:[
+{t:'BigQuery under the hood',z:'BigQuery keeps storage (Colossus, in the columnar Capacitor format) separate from compute (slots). A query is split into stages that many workers run, shuffling data in memory.',s:'Know on-demand vs capacity pricing (editions and reservations), partitioning (time-unit, ingestion-time, integer range), clustering (up to 4 columns), slot contention and how to read the execution graph.',q:'When would you pick reservations over on-demand pricing?',x:'Partitioning on a column nobody filters on.'},
+{t:'BigQuery optimisation checklist',z:'Every query pays for the bytes it reads or the slot time it uses. Make it read less.',c:`1. Filter on the partition column (require_partition_filter = true)
+2. Cluster by the top filter / join columns
+3. Select only the columns you need
+4. Pre-aggregate: materialized views / incremental tables
+5. Filter before joining; join big to small
+6. Keep JS UDFs out of hot paths; prefer SQL functions
+7. APPROX_ functions for huge distinct counts
+8. Judge by bytes processed + slot-ms, not just runtime`,s:'Set cost guardrails: maximum bytes billed, per-project quotas and labels for chargeback. Each week, query INFORMATION_SCHEMA.JOBS to find the 10 most expensive queries.',q:'The BigQuery bill doubled this month. What do you do in your first hour?',x:'Tuning one query on gut feel instead of ranking queries by cost.'},
+{t:'Pub/Sub + Dataflow streaming',z:'Pub/Sub is GCP\'s managed message bus. Dataflow runs Apache Beam pipelines that read, transform and write data, and adds or removes workers automatically.',d:`App → Pub/Sub → Dataflow (parse, dedupe, window) → BigQuery
+                       └─ bad records → dead-letter topic / table`,s:'Know ordering keys, dedup by message ID, dead-letter topics, exactly-once mode, the Storage Write API, and BigQuery subscriptions for simple loads with no transformation.',q:'Design ingestion of 200k events/sec into BigQuery.',x:'No dead-letter path, so one bad message blocks or crashes the pipeline.'},
+{t:'Airflow / Cloud Composer done right',z:'Airflow schedules your tasks and runs them in order (a DAG). It should orchestrate the work, not do heavy compute itself.',s:'Make tasks idempotent and key them on the logical date. Backfill with catchup or a backfill command. Use deferrable operators instead of sensors that hold slots. Keep XComs small. Retry with backoff, set alerts, give every DAG an owner, and use data-aware scheduling.',q:'You need to backfill 2 years of data. How do you do it safely?',x:'Using datetime.now() inside tasks, so a backfill computes today\'s data 700 times.'},
+{t:'Choosing GCP compute',z:'GCP has several ways to transform data. Pick the simplest one that meets the need.',d:`SQL on warehouse data        → BigQuery (+ Dataform / dbt)
+Existing Spark code / ML libs → Dataproc (Serverless)
+Streaming or batch+stream     → Dataflow
+Simple event → table          → Pub/Sub BigQuery subscription
+Orchestration                 → Cloud Composer / Workflows`,s:'Justify your choice with team skills, latency, cost model and lock-in. For analytics, ELT in BigQuery with Dataform or dbt is often the strongest default answer.',q:'You\'re migrating 300 Hive jobs to GCP. Which service handles what?',x:'Moving every Spark job to Dataproc when half of them are plain SQL.'},
+{t:'Security and governance',z:'Governance is about who can see what: least privilege, encryption and knowing where personal data lives.',s:'Know IAM at dataset and table level, column-level security with policy tags, row-level access policies, VPC Service Controls, CMEK, Sensitive Data Protection scanning, and Dataplex for catalog, lineage and quality. In a bank, audit trails matter as much as speed.',q:'Analysts need sales data but must never see customer phone numbers. Implement it.',x:'Making copies of tables with columns removed. The copies drift and multiply.'},
+{t:'Gemini and AI on GCP',z:'Vertex AI hosts the Gemini models. BigQuery can call them from SQL to generate text, create embeddings and search vectors, so data engineers can build AI features without moving data out.',c:`-- embed documents inside BigQuery (remote model on Vertex AI)
+CREATE OR REPLACE TABLE kb.doc_emb AS
+SELECT * FROM ML.GENERATE_EMBEDDING(
+  MODEL kb.embedding_model,
+  (SELECT id, content FROM kb.docs));
+
+-- nearest neighbours for a question
+SELECT base.id, distance FROM VECTOR_SEARCH(
+  TABLE kb.doc_emb, 'ml_generate_embedding_result',
+  (SELECT ml_generate_embedding_result FROM ML.GENERATE_EMBEDDING(
+     MODEL kb.embedding_model, (SELECT 'reset card pin' AS content))),
+  top_k => 5);`,s:'Talk about cost per 1,000 calls, batching, quotas and handling 429 errors, caching responses, tracking prompt versions, evaluation datasets and keeping personal data away from the model. Function names change, so check the current BigQuery docs before an interview.',q:'Classify 50 million support tickets by topic with Gemini. Design it and estimate the cost.',x:'Calling the model row by row from a Python loop, with no retries and no batching.'}
+]},
+{id:'design',name:'Design',en:'Data system design',from:'2027-06-01',to:'2027-06-30',goal:'One framework, any question.',L:[
+{t:'The 8-step answer framework',z:'Design rounds reward structure more than brilliance. Use the same skeleton every time, and spend most of your minutes wherever the interviewer pushes.',d:`1 Clarify  – who uses it, what decisions, SLA
+2 Numbers  – events/sec, GB/day, retention, growth
+3 Sources  – DBs, events, files, APIs
+4 Ingest   – batch / stream / CDC
+5 Store    – lake / lakehouse / warehouse, formats, partitions
+6 Model    – layers, grain, SCDs
+7 Serve    – BI, APIs, features, reverse ETL
+8 Operate  – quality, lineage, alerts, cost, security, backfill`,s:'Draw the diagram early and state your assumptions out loud. Give two options with trade-offs, then pick one. End with failure modes and how the design changes at 10× scale.',q:'Design the data platform for a food-delivery app.',x:'Jumping to tools in the first minute.'},
+{t:'Back-of-envelope numbers',z:'Interviewers want rough maths, not precision. It decides batch vs stream, partition counts and cost.',c:`50M daily users × 40 events      = 2B events/day
+2B ÷ 86,400 s                     ≈ 23k events/s avg
+peak ≈ 3–5× avg                   ≈ 100k events/s
+× 1 KB each                       ≈ 2 TB/day raw
+Parquet ≈ 5–10× smaller           ≈ 200–400 GB/day
+1 year retention                  ≈ 75–150 TB`,s:'Memorise: 1 day ≈ 86,400 s ≈ 10⁵ s, and 1M per day ≈ 12 per second. Use ~10 MB/s write per Kafka partition as a planning number, and ~5–10× compression for Parquet.',q:'Size the Kafka cluster and the storage for this load.',x:'Doing the maths silently. Say it out loud.'},
+{t:'Case: clickstream analytics',z:'Users click around your app. You want funnels, retention and daily active users by the next morning, and a few metrics live.',d:`Web/App SDK → Collector API → Kafka / Pub/Sub
+  → stream job (validate, dedupe, sessionize) → bronze
+  → Dataform / dbt → silver sessions → gold funnels, DAU
+  → BI dashboards        bad events → DLQ + alert`,s:'Discuss a schema registry for events, bot filtering, sessionization (30 minutes of inactivity), late mobile events, deletion requests (removing a user_id across partitions) and storage tiers (hot for 30 days, then cold archive).',q:'How would you support "delete my data" requests across 2 years of clickstream?',x:'Forgetting privacy deletes in an append-only design.'},
+{t:'Case: CDC to lakehouse',z:'Keep an analytics copy of production databases fresh within minutes, without slowing the app\'s database down.',d:`Postgres → Debezium / Datastream → Kafka → Flink / Spark
+   → Iceberg MERGE (upsert by PK) → BigQuery / Trino`,s:'Cover the initial snapshot, ordering per key, deletes, schema evolution, compacting merge-on-read files, and reconciliation jobs that compare counts and checksums with the source.',q:'How do you prove the replica is correct?',x:'Never reconciling, so the copy drifts silently for months.'},
+{t:'Case: real-time feature store',z:'ML models need the same features at training time and at serving time.',d:`events → stream aggregations (5m / 1h / 24h counts)
+   → online store (Redis / Bigtable) → model serving
+   └→ offline store (BigQuery / Iceberg) → training
+                 (point-in-time joins)`,s:'Cover training-serving skew, point-in-time correctness (no future data leaking in), backfilling features, TTLs and freshness SLAs.',q:'Why can\'t you just join today\'s feature values to last year\'s labels?',x:'Leakage: using information that didn\'t exist at prediction time.'},
+{t:'Case: self-serve data platform',z:'500 analysts, 40 teams, one platform. What you are really building is trust and speed.',s:'Domain ownership (data mesh ideas without the dogma), pipeline templates, catalog and lineage, contracts, CI for SQL, cost chargeback, golden datasets and an on-call rota. Measure time to a new dataset, incident count and cost per query.',q:'How would you end the "which table is correct?" confusion?',x:'Answering only with tools. This is an ownership and organisation problem.'}
+]},
+{id:'ai',name:'AI Booster',en:'AI-era data engineering',from:'2027-07-01',to:'2027-07-31',goal:'Be the DE who makes AI actually work.',L:[
+{t:'RAG pipelines are data pipelines',z:'Retrieval-Augmented Generation (RAG) means finding the relevant text in your own data, then handing it to the LLM so it answers from facts. About 80% of the work is classic data engineering.',d:`Sources (docs, tickets, wikis)
+ → extract & clean → chunk (by heading, ~300–800 tokens, overlap)
+ → embed (versioned model) → vector index (+ keyword index)
+ → retrieve top-k → rerank → LLM answer with citations
+ → evaluate (golden Q&A set) → monitor, refresh incrementally`,s:'Re-embed only what changed (hash the content). Make deletes reach the index. Enforce access control per document. Version the embedding model and re-index when it changes. Evaluate offline and online.',q:'Design RAG over 10M internal documents with daily updates and per-user permissions.',x:'Re-embedding everything every day, and ignoring document-level permissions.'},
+{t:'Vectors and search',z:'An embedding turns text into a list of numbers where similar meanings sit close together. Vector search uses approximate indexes to find the nearest ones fast.',s:'ANN indexes (HNSW, IVF, ScaNN) trade recall for speed. Hybrid search (BM25 + vectors) usually beats either one alone, and rerankers improve precision. Choose the store by scale and operations: pgvector or AlloyDB, BigQuery vector search, Vertex AI Vector Search, or a dedicated vector database.',q:'Users complain RAG answers miss exact product codes. Why, and how do you fix it?',x:'Pure vector search for IDs and codes. Keyword search handles those.'},
+{t:'LLM evaluation pipelines',z:'You can\'t improve what you don\'t measure. An eval pipeline runs a fixed set of test prompts through a model and scores the outputs automatically.',s:'Golden datasets, LLM-as-judge with a rubric plus human spot checks, regression gates in CI when prompts or models change, and cost and latency tracked per version. Your Spectre evaluation work is a real story here. Practise telling it in STAR form without internal details.',q:'How would you detect that a new model version got worse?',x:'Eyeballing 10 outputs and calling it evaluated.'},
+{t:'The LLM gateway pattern',z:'Instead of every team calling models directly, one central gateway handles keys, limits, safety and cost tracking.',d:`apps → LLM gateway → Gemini / other models
+        (auth · quotas · retries · routing ·
+         PII redaction · logging · cost)`,s:'Rate limiting, 429 backoff with jitter, fallbacks between models, request logging with redaction, token-based chargeback and caching. Your move of Gemini calls onto the AI Access Layer is exactly this pattern, so lead with it in AI rounds.',q:'Design a gateway that lets 30 teams use LLMs safely and within budget.',x:'Logging full prompts that contain customer personal data.'},
+{t:'Data for AI: quality, privacy, lineage',z:'Models are only as good as their data. Duplicates, personal data and stale data all turn into wrong answers.',s:'Near-duplicate detection (MinHash), detecting and redacting personal data, dataset versioning, lineage from source to model output, and handling opt-outs and deletions.',q:'A customer asks to be forgotten. How does that reach your embeddings and fine-tuning datasets?',x:'Forgetting that the vector index stores copies of the text.'},
+{t:'Using AI tools like a senior',z:'AI assistants write SQL, tests and boilerplate fast. Your value is knowing what\'s correct.',s:'Let AI draft, then verify: run on sample data, check edge cases (NULLs, duplicates, time zones), review query plans and write tests first. In interviews, explain how you use AI and how you protect quality and security.',q:'How do you use AI tools in your daily work?',x:'"I just ask the chatbot", with no story about how you verify.'}
+]},
+{id:'prove',name:'Prove & Strike',en:'Portfolio, stories, offers',from:'2027-08-01',to:'2027-09-30',goal:'Show proof. Apply in waves. Win.',L:[
+{t:'One portfolio project that proves senior',z:'One deep project beats five tutorials. Recruiters skim the README, and interviewers ask about the trade-offs.',d:`GitHub: realtime-commerce-platform
+ Pub/Sub → Dataflow → BigQuery (bronze/silver/gold via Dataform)
+ Iceberg on GCS via BigLake (open format)
+ Composer DAG: daily models + safe backfills
+ Data quality checks + alerting
+ Gemini RAG over product docs + eval set
+ README: architecture, cost/day, trade-offs, what breaks at 10×`,s:'Include a folder of ADRs (architecture decision records), real cost numbers, a failure you injected and fixed, and tests running in CI.',q:'Walk me through your project\'s biggest trade-off.',x:'Copying a tutorial repo. You\'ll fail the first "why" question.'},
+{t:'Story bank: 8 stories for every round',z:'Behavioral rounds decide senior offers more than people think. Prepare the stories once and reuse them everywhere.',c:`1 Biggest impact (with numbers)
+2 A production incident you led
+3 Disagreement with a senior or stakeholder
+4 A failure, and what changed after
+5 An ambiguous problem you structured
+6 Mentoring / raising the bar
+7 A cost or performance win
+8 Delivering under a hard deadline
+
+STAR: Situation (2 lines) · Task · Action (60% of the time,
+"I") · Result (a number + what you learned)`,s:'Map each story to Amazon\'s Leadership Principles and to other companies\' values. Keep a 2-minute and a 5-minute version of each.',q:'Tell me about a time you pushed back on a deadline.',x:'Stories with no conflict, no numbers and no "I".'},
+{t:'Apply in waves',z:'Don\'t spend your best chance first. Warm up on companies you\'d be happy to join but not heartbroken to lose.',d:`Wave 1 (Apr–May): 10 practice companies — learn the loop
+Wave 2 (Jun–Aug): 15 target companies  — real offers
+Wave 3 (Aug–Sep): dream list (Amazon, Microsoft, Airbnb…)
+Every week: 5 referral asks · 2 mocks · 1 design write-up`,s:'Track every application (stage, date, referrer, feedback). Ask for feedback after each rejection. Time your offers to overlap so you can compare them.',q:'Recruiter: "What are your expectations?"',x:'Applying to dream companies in week one, unprepared, and landing in a 6–12 month cooldown.'},
+{t:'Mock interviews',z:'Mocks turn knowledge into performance: speaking out loud, timed, with someone judging you.',s:'From April, do 2 a week, alternating SQL/coding, design and behavioral. Record yourself. Use the Coach tab as a daily sparring partner.',x:'Only studying, and never practising out loud.'}
+]},
+{id:'sakar',name:'Sakar',en:'Made real',from:'2027-10-01',to:'2027-12-31',goal:'Offer accepted. New chapter.',L:[
+{t:'Offers, levels and negotiation',z:'An offer has a level, base pay, bonus, stock, a joining bonus and notice-period terms. The level matters most, because it sets your next 3 years.',s:'Clarify level and scope, compare total compensation and use competing offers honestly. Ask about a notice buyout. I\'m not a financial advisor, so verify the numbers with the recruiter and public level data.',x:'Accepting the first verbal number on the spot.'},
+{t:'Leave well, then your first 90 days',z:'Resign professionally, hand over cleanly and keep your relationships. Banking and data circles are small.',s:'First 90 days: learn the systems and the people (day 30), ship one visible improvement (day 60), own an area (day 90). Write things down. Seniors create clarity.',x:'Rewriting everything in your first month.'}
+]}
+];
+
+const DRILLS = [
+{t:'Your daily Spark job went from 40 minutes to 4 hours overnight. What do you do?',tag:'Spark',w:'"I\'d add executors and memory and rerun it."',a:'"I\'d open the Spark UI, find the slowest stage and check for skew or spill."',b:'"First, what changed: a code deploy, config, input size or data distribution? I compare with the last good run. In the Spark UI, if one task dominates, it\'s skew: AQE skew join, salting, or filtering null keys. If every task is slow, the input grew or we\'re spilling, so I fix partition sizing. Then guardrails: alerts on runtime and input volume, plus a short postmortem."',y:'The best answer shows a method: diff, observe, targeted fix, prevent.'},
+{t:'Find users who logged in on 3 or more consecutive days.',tag:'SQL',w:'A triple self-join on date+1 and date+2.',a:'LAG twice and compare the dates.',b:'Gaps and islands: dedup to one row per user per day, take date minus ROW_NUMBER as the group key, then GROUP BY with HAVING COUNT(*) >= 3. Mention it works for any N and why the dedup matters.',y:'It scales to any streak length and shows you think about dirty data.'},
+{t:'After a retry, the gold table has duplicate rows.',tag:'Reliability',w:'Add DISTINCT to the dashboard query.',a:'Dedupe with ROW_NUMBER when building gold.',b:'Make the write idempotent: overwrite the partition by logical date, or MERGE on the business key. Dedup by event_id at silver. Add a uniqueness check that fails the run. Then find out why the retry re-wrote the data.',y:'Fix the cause and the class of bug, not just the symptom.'},
+{t:'A stakeholder says the dashboard numbers are wrong.',tag:'Ownership',w:'"Our pipeline is fine, check your filters."',a:'Compare row counts with the source.',b:'Reproduce it using the stakeholder\'s exact definition. Trace gold → silver → bronze → source with counts at each hop, find where it diverges (definition mismatch, time zone, late data or join fan-out), fix it, add a reconciliation check and publish the metric definition.',y:'Seniors own trust: empathy first, then systematic lineage tracing.'},
+{t:'Kafka consumer lag keeps growing.',tag:'Streaming',w:'Restart the consumers.',a:'Add more consumers.',b:'Is the input rate up, or is processing slower? Check lag per partition (one hot partition?), sink latency, and rebalance storms from exceeding max.poll.interval. Scale up to the partition count, batch sink writes, fix the slow call, and alert on lag in seconds, not just messages.',y:'Separate input growth from processing slowdown before acting.'},
+{t:'The BigQuery bill doubled this month.',tag:'GCP cost',w:'Tell the analysts to query less.',a:'Find the biggest queries and optimise them.',b:'Rank INFORMATION_SCHEMA.JOBS by bytes billed and slot-ms, grouped by user, label and query pattern. Usual culprits: unpartitioned scans, SELECT *, dashboards refreshing every minute, full rebuilds. Fixes: require partition filters, clustering, materialized views, incremental models, max-bytes-billed, reservations for steady load. Report the savings.',y:'Data-driven ranking plus guardrails so it doesn\'t come back.'},
+{t:'Batch or streaming for fraud detection?',tag:'Design',w:'"Streaming, because real-time is better."',a:'"It depends on the latency requirement."',b:'Ask about decision latency. Card authorisation needs a decision in under 100 ms, so online features fed by stream aggregates. Investigation reports can be daily batch. Propose a hybrid and name the operating cost of streaming.',y:'Requirements drive architecture, and you say the trade-offs out loud.'},
+{t:'Migrate a 200-table on-prem Hive warehouse to BigQuery.',tag:'Migration',w:'Export everything and switch over one weekend.',a:'Copy the tables, then rewrite the jobs.',b:'Inventory and rank by usage, map lineage, migrate in waves by domain, translate SQL with tooling, run in parallel with reconciliation (counts, checksums, metric diffs), cut over per consumer, then decommission. Plan for cost-model and permission changes.',y:'Risk management and proof of correctness are the senior signal.'},
+{t:'Events arrive up to 2 days late. How do you handle them in daily aggregates?',tag:'Streaming',w:'Ignore them.',a:'Rerun the whole thing daily.',b:'Partition by event date and reprocess a rolling window (the last 3 days) idempotently, or use watermarks with allowed lateness and update aggregates in streaming. Tell consumers the data is final after T+3.',y:'Correctness, cost and a clear SLA.'},
+{t:'An upstream schema change broke your pipeline at 3 AM.',tag:'Incident',w:'Hotfix the code directly in production.',a:'Roll back and wait for the upstream team.',b:'Stop the bleeding: pause and quarantine the bad data. Restore with tolerant parsing if that\'s safe, and backfill after the fix. For good: a schema registry with compatibility rules, contracts with CI checks on the producer side, and alerts that go to an owner.',y:'Incident handling plus a systemic fix.'},
+{t:'Tell me about a time you failed.',tag:'Behavioral',w:'"I don\'t really fail", or blaming others.',a:'A real failure and what you did about it.',b:'STAR: own the mistake, give the measured impact and how you fixed it, then the system change that prevents it, and what you personally do differently now.',y:'Self-awareness plus a lasting change.'},
+{t:'Build a RAG ingestion pipeline for 10M internal documents.',tag:'AI',w:'Put the documents in the prompt, or embed them all once.',a:'Chunk, embed, store in a vector database.',b:'An incremental pipeline with change detection, chunking by document structure, metadata and access-control filters, hybrid search plus rerank, an eval set, re-indexing when the model changes, and a cost estimate.',y:'Shows RAG is a data platform problem.'},
+{t:'Explain SCD Type 2 and implement it.',tag:'Modeling',w:'"Just overwrite the row."',a:'Describe the valid_from / valid_to columns.',b:'A MERGE with a hash of the tracked columns and the double-row trick, all atomic. Discuss late-arriving changes and a surrogate key.',y:'Working code plus edge cases.'},
+{t:'How do you use AI tools in your daily work?',tag:'AI',w:'Avoiding them entirely, or pasting output blindly.',a:'"I use a copilot for boilerplate."',b:'A concrete workflow, how you verify (tests, sample runs, plan review), security (no secrets or personal data in public tools), one example where AI saved hours and one where you caught it wrong.',y:'Speed with judgment is the 2027 senior profile.'},
+{t:'Why do you want to leave Deutsche Bank?',tag:'Behavioral',w:'Complaining about your manager or the bank.',a:'"For growth."',b:'A positive pull: the scale and product ownership this company offers, tied to what you\'ve built (GCP pipelines, the LLM gateway work) and what you want to build next.',y:'Move toward something; don\'t run away.'}
+];
+
+const DEBUG = [
+{t:'Executor OOM / container killed',sym:'"Container killed … exceeding memory limits", ExecutorLostFailure',chk:['Spark UI: max vs median task input size','Spill (memory/disk) on the failing stage','explode, collect_list or a heavy UDF in that stage'],cause:'A skewed or oversized partition, a row explosion, or PySpark memory overhead.',fix:'More shuffle partitions or AQE, fix the skew, raise memoryOverhead for Python workers, avoid collect_list on huge groups.',prev:'Alerts on input size; aim for ~128–200 MB per task.'},
+{t:'One straggler task (skew)',sym:'Stage stuck at 399/400 tasks',chk:['Task duration distribution','Key counts: SELECT key, COUNT(*) … ORDER BY 2 DESC LIMIT 20','NULL or default keys'],cause:'A hot key or a pile of NULL join keys.',fix:'AQE skew join, salting, separate hot-key handling, filter NULLs before the join.',prev:'Profile key distributions for big joins.'},
+{t:'Small-files explosion',sym:'Reads get slower each week; listing files takes minutes',chk:['File count and average size per partition','Writer partition count','Streaming trigger interval'],cause:'Too many output partitions, or high-cardinality partitionBy.',fix:'Repartition before writing, compact (rewrite_data_files / OPTIMIZE), coarser partitioning.',prev:'Scheduled compaction plus a file-size metric.'},
+{t:'Airflow tasks stuck in queued',sym:'Tasks queued for hours; the scheduler looks idle',chk:['Pool and parallelism limits','Sensors occupying worker slots','DAG parse time / heavy top-level code'],cause:'Slot starvation or a slow DAG parse.',fix:'Deferrable sensors, sized pools, move imports and API calls out of top-level code.',prev:'Monitor parse time and queue depth.'},
+{t:'Kafka rebalance storm',sym:'Lag climbs; logs full of "rebalancing"',chk:['max.poll.interval.ms vs processing time per batch','max.poll.records','Consumer restarts'],cause:'Processing a poll takes too long, so the consumer is kicked out of the group, which triggers a rebalance, again and again.',fix:'Smaller batches, async processing, static membership, cooperative rebalancing.',prev:'Alerts on rebalance rate and lag in seconds.'},
+{t:'Slow or expensive BigQuery query',sym:'A query takes minutes and scans terabytes',chk:['Execution graph: stage with the most slot time','Bytes shuffled; max vs average compute (skew)','Is partition pruning happening?'],cause:'No pruning, a fan-out join, OR conditions in joins, or a skewed key.',fix:'Filter early, cluster, rewrite the join, stage intermediate tables.',prev:'Maximum bytes billed plus a weekly top-10 cost review.'},
+{t:'Duplicates in the output',sym:'Unique-key counts > row counts after a retry',chk:['Duplicates by load batch / run id','Is the source at-least-once?','Join fan-out'],cause:'Non-idempotent appends, or replayed messages.',fix:'Overwrite the partition or MERGE; dedup by event_id.',prev:'A uniqueness test that fails the run.'},
+{t:'Silent volume drop',sym:'30% fewer rows, no errors anywhere',chk:['Source counts for the same window','Recent filter or code changes','INNER JOIN to a dimension with missing keys'],cause:'An inner join dropping rows with unknown keys, or a time-zone boundary.',fix:'LEFT JOIN plus an "unknown" member; fix the time window.',prev:'Volume anomaly checks against the 7-day average.'},
+{t:'Upstream schema change',sym:'Parse errors, or a column suddenly all NULL',chk:['Diff the schema vs yesterday','Producer release notes','Schema registry compatibility mode'],cause:'An uncoordinated rename, type change or removed field.',fix:'Quarantine, map the field, backfill.',prev:'Data contracts plus CI checks on the producer side.'},
+{t:'Time zone and DST bugs',sym:'Daily totals off near midnight; an hour missing in March',chk:['Stored in UTC?','Partition date: UTC or local?','Conversions happening in several places'],cause:'Mixed time zones, or converting too early.',fix:'Store in UTC and convert only at the edge, for display.',prev:'Tests on DST transition dates.'},
+{t:'LLM pipeline: 429s and cost spike',sym:'Throttling errors and a bill jump',chk:['Request rate vs quota','Retries without backoff (retry storm)','Prompt token growth; cache hit rate'],cause:'Retry storms, prompts that keep growing, no batching.',fix:'Exponential backoff with jitter, batching, caching, token budgets, gateway quotas.',prev:'Cost per 1,000 calls on a dashboard, with alerts.'},
+{t:'RAG gives wrong answers',sym:'Confident answers that cite the wrong documents',chk:['Are the right chunks in the top-k at all?','Chunking boundaries','Is the index stale? Are access filters dropping documents?'],cause:'A retrieval miss, not the model.',fix:'Hybrid search, a reranker, better chunking, re-index.',prev:'A golden question set evaluated on every change.'}
+];
+
+const COMPANIES = [
+{g:'Global big tech & SaaS',f:'Coding (DSA, medium), data system design, deep SQL, a values round. Amazon puts Leadership Principles in every round and adds a bar raiser.',n:['Amazon','Google','Microsoft','Meta','Apple','Netflix','LinkedIn','Uber','Airbnb','Salesforce','Adobe','Oracle','Atlassian','Intuit','ServiceNow','Workday','SAP','Cisco','Nvidia','Qualcomm','Autodesk','Intel','Dell','Zscaler','Palo Alto Networks','Twilio']},
+{g:'Data & AI platforms',f:'Engine internals (Spark, Kafka, query engines), distributed systems, product sense for data tools.',n:['Databricks','Snowflake','Confluent','MongoDB','Elastic','Cloudera','Informatica','Teradata','Rubrik','Nutanix']},
+{g:'Fintech & payments',f:'Correctness, idempotency, reconciliation, streaming and compliance.',n:['Stripe','PayPal','Visa','Mastercard','American Express','Razorpay','PhonePe','Paytm','CRED','Groww','Juspay','Zeta','Coinbase','Wise']},
+{g:'Banks & capital-markets tech',f:'SQL, Spark, domain knowledge (trades, risk, regulatory reporting) and governance. The easiest lateral move from Deutsche Bank, so weigh the growth carefully.',n:['Goldman Sachs','JPMorgan Chase','Morgan Stanley','Barclays','HSBC','Citi','Wells Fargo','UBS','BNY','Standard Chartered','BlackRock','Nomura']},
+{g:'Indian consumer product',f:'Event scale, real-time systems, cost. Sometimes machine-coding or LLD rounds. Stories about fast execution.',n:['Flipkart','Swiggy','Zomato','Meesho','Myntra','Zepto','Dream11','Nykaa','Ola','ShareChat','InMobi','MakeMyTrip','Urban Company','Lenskart']},
+{g:'Retail & industry tech centres',f:'Cloud platform migrations, Spark, Airflow, GCP or Azure, stakeholder stories.',n:['Walmart Global Tech','Target','Lowe\'s','Tesco','The Home Depot','Philips','Siemens','Bosch']},
+{g:'India SaaS & dev tools',f:'Product analytics, event pipelines, practical ownership.',n:['Freshworks','Zoho','Postman','BrowserStack','Chargebee','Druva']},
+{g:'Travel & marketplaces',f:'Search and pricing data, experimentation, streaming.',n:['Expedia','Booking.com','Agoda','Grab','Rakuten','Sprinklr']},
+{g:'Data consultancies',f:'Breadth across clouds, client communication, delivery under ambiguity.',n:['Thoughtworks','Tiger Analytics','Fractal','Sigmoid']}
+];
+
+const CARDS = [
+['What triggers a shuffle?','Wide operations: groupBy, a non-broadcast join, distinct, repartition.'],
+['repartition vs coalesce?','repartition shuffles into N even partitions. coalesce only merges, with no shuffle, and can only reduce the count.'],
+['RANK vs DENSE_RANK?','RANK leaves gaps after ties (1,1,3). DENSE_RANK doesn\'t (1,1,2).'],
+['Idempotent means…','Running it again gives the same result.'],
+['What is a watermark?','The event-time threshold after which a window is treated as complete.'],
+['Kafka ordering guarantee?','Only within one partition.'],
+['More consumers than partitions?','The extra consumers sit idle.'],
+['SCD2 columns?','A surrogate key, valid_from, valid_to and is_current.'],
+['How does Iceberg time travel work?','Every commit creates a snapshot in the metadata, and you query an older snapshot.'],
+['Parquet predicate pushdown?','Min/max statistics per row group let the engine skip data.'],
+['BigQuery partition vs cluster?','Partitioning prunes whole segments by date or integer. Clustering sorts data within partitions by up to 4 columns and prunes blocks.'],
+['NOT IN with a NULL inside?','It returns no rows. Use NOT EXISTS.'],
+['When a broadcast join?','When one side is small enough to fit in executor memory.'],
+['What does AQE do?','At run time it merges partitions, switches the join strategy and splits skewed partitions.'],
+['What does exactly-once need?','A replayable source, checkpointed state and an idempotent or transactional sink.'],
+['What is CDC?','Streaming changes by reading the database\'s change log.'],
+['The outbox pattern?','Write the event to an outbox table in the same transaction; a relay publishes it.'],
+['Data contract?','An agreed schema, meaning, SLA and quality rules between producer and consumer.'],
+['Lambda vs Kappa?','Lambda has separate batch and speed layers. Kappa has one streaming path and reprocesses by replaying.'],
+['Point-in-time join?','Joining feature values as they were at the label\'s timestamp.'],
+['HNSW?','A graph-based approximate nearest-neighbour index.'],
+['Hybrid search?','Keyword (BM25) and vector results combined, often followed by a reranker.'],
+['Fan-out?','A join against duplicate keys multiplying your rows.'],
+['Deferrable operator?','It frees the worker slot while it waits.'],
+['Airflow logical date?','The start of the data interval, not the time the run happens.'],
+['1M events/day ≈ ?','About 12 events per second.'],
+['Why columnar?','You read only the columns you need, and it compresses better.'],
+['Fix for small files?','Repartition before writing, compact, and target 128 MB–1 GB files.'],
+['Medallion layers?','Bronze is raw, silver is clean, gold is business-ready.'],
+['Dedup latest row?','ROW_NUMBER() OVER (PARTITION BY key ORDER BY ts DESC) = 1.']
+];
+
+const LINES = [
+'Reel 30 second ki hai. Offer letter saalon ka.',
+'Shunya se shuru karna sharm nahi. Shunya pe ruk jaana hai.',
+'Every reel you skip is a query you write.',
+'Senior isn\'t a number of years. It\'s the problems you\'re trusted with.',
+'Interview mein luck nahi, reps kaam aate hain.',
+'Your thumb scrolls for free. Your future charges interest.',
+'Aaj ka ek ghanta, kal ka confidence.',
+'Nobody claps during practice. Practice anyway.',
+'Bas ek pomodoro. Phir dekhte hain.',
+'Pipelines don\'t build themselves. Neither do careers.',
+'Roz 1% behtar. Saal ke end mein alag insaan.',
+'The feed is endless. Your evenings are not.'
+];
+
+const WHYQ = [
+['why','Senior Data Engineer hi kyun? Paisa, kaam, ya izzat — sach bolo.'],
+['stay','If you haven\'t switched by the end of 2027, what stays exactly the same?'],
+['who','Whose face do you want to see when you show them the offer letter?'],
+['reel','What do reels give you that studying doesn\'t? How will you get that without scrolling?'],
+['day','Which day did you feel you deserve more than this? Write it down.']
+];
+
+const RULES = [
+'Instagram off the home screen (search for it if you must)',
+'Phone in another room during focus blocks',
+'Daily app timer in Digital Wellbeing: 15 minutes for reels apps',
+'Greyscale screen during study hours (Bedtime/Focus mode)',
+'Urge to scroll? Open this app and press "Urge to scroll"',
+'Reels only after 9:30 PM, with a timer'
+];
+
+</script>
+<script>
+{
+/* ================= HERO: ink reveal ================= */
+const hero=document.getElementById('hero'),wordBase=document.getElementById('wordBase'),span=wordBase.querySelector('span'),baseline=document.getElementById('baseline'),canvas=document.getElementById('reveal'),cursor=document.getElementById('cursor');
+const vids=[document.getElementById('bgVideo'),document.getElementById('bgVideo2')];
+const TRAIL_SCALE=0.25,DPR=Math.min(window.devicePixelRatio||1,1.5);
+let W=1,H=1,trail=document.createElement('canvas'),tctx=trail.getContext('2d'),textCv=document.createElement('canvas'),textCtx=textCv.getContext('2d');
+trail.width=trail.height=1;tctx.fillStyle='#000';tctx.fillRect(0,0,1,1);
+let hasVideo=0,cur=0,mix=0,heroOn=true;
+const gl=canvas.getContext('webgl',{premultipliedAlpha:true,alpha:true,antialias:false});
+let prog,U={},tex=[];
+function fitWord(){span.style.fontSize='100px';wordBase.style.fontSize='100px';const w=span.getBoundingClientRect().width||1;const fs=100*(W*0.9)/w;wordBase.style.fontSize=fs+'px';span.style.fontSize='';drawText();}
+function drawText(){
+  textCv.width=canvas.width;textCv.height=canvas.height;
+  textCtx.setTransform(DPR,0,0,DPR,0,0);textCtx.clearRect(0,0,W,H);
+  const cs=getComputedStyle(span),hr=hero.getBoundingClientRect(),sr=span.getBoundingClientRect();
+  const fs=parseFloat(cs.fontSize);
+  textCtx.font=`${cs.fontWeight} ${fs}px ${cs.fontFamily}`;textCtx.fillStyle='#fff';textCtx.textBaseline='alphabetic';
+  const ls=parseFloat(cs.letterSpacing)||0;let x=sr.left-hr.left;const y=baseline.getBoundingClientRect().bottom-hr.top;
+  for(const ch of span.textContent){textCtx.fillText(ch,x,y);x+=textCtx.measureText(ch).width+ls;}
+  if(gl&&tex[2]){gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,tex[2]);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,textCv);}
+}
+function resize(){
+  W=hero.clientWidth||innerWidth;H=hero.clientHeight||innerHeight;
+  canvas.width=Math.round(W*DPR);canvas.height=Math.round(H*DPR);
+  const nw=Math.max(1,Math.ceil(W*TRAIL_SCALE)),nh=Math.max(1,Math.ceil(H*TRAIL_SCALE));
+  const old=document.createElement('canvas');old.width=trail.width;old.height=trail.height;old.getContext('2d').drawImage(trail,0,0);
+  trail.width=nw;trail.height=nh;tctx=trail.getContext('2d');tctx.fillStyle='#000';tctx.fillRect(0,0,nw,nh);tctx.drawImage(old,0,0,nw,nh);tctx.globalCompositeOperation='lighter';
+  if(gl)gl.viewport(0,0,canvas.width,canvas.height);
+  fitWord();
+}
+function stamp(x,y,r,a){
+  const sx=x*TRAIL_SCALE,sy=y*TRAIL_SCALE,sr=Math.max(.5,r*TRAIL_SCALE);
+  const g=tctx.createRadialGradient(sx,sy,0,sx,sy,sr);
+  g.addColorStop(0,`rgba(255,255,255,${a})`);g.addColorStop(.5,`rgba(255,255,255,${a*.75})`);g.addColorStop(1,'rgba(255,255,255,0)');
+  tctx.fillStyle=g;tctx.beginPath();tctx.arc(sx,sy,sr,0,Math.PI*2);tctx.fill();
+}
+const VS=`attribute vec2 p;varying vec2 vUv;void main(){vUv=p*0.5+0.5;gl_Position=vec4(p,0.,1.);}`;
+const FS=`precision highp float;varying vec2 vUv;
+uniform sampler2D uTrail,uVideo,uVideoNext,uText;uniform float uMix,uTime,uHasVideo;uniform vec2 uRes,uVideoRes,uTextOff;
+vec3 mod289(vec3 x){return x-floor(x*(1.0/289.0))*289.0;}
+vec2 mod289(vec2 x){return x-floor(x*(1.0/289.0))*289.0;}
+vec3 permute(vec3 x){return mod289(((x*34.0)+1.0)*x);}
+float snoise(vec2 v){const vec4 C=vec4(0.211324865405187,0.366025403784439,-0.577350269189626,0.024390243902439);
+vec2 i=floor(v+dot(v,C.yy));vec2 x0=v-i+dot(i,C.xx);vec2 i1=(x0.x>x0.y)?vec2(1.0,0.0):vec2(0.0,1.0);
+vec4 x12=x0.xyxy+C.xxzz;x12.xy-=i1;i=mod289(i);
+vec3 p=permute(permute(i.y+vec3(0.0,i1.y,1.0))+i.x+vec3(0.0,i1.x,1.0));
+vec3 m=max(0.5-vec3(dot(x0,x0),dot(x12.xy,x12.xy),dot(x12.zw,x12.zw)),0.0);m=m*m;m=m*m;
+vec3 x=2.0*fract(p*C.www)-1.0;vec3 h=abs(x)-0.5;vec3 ox=floor(x+0.5);vec3 a0=x-ox;
+m*=1.79284291400159-0.85373472095314*(a0*a0+h*h);
+vec3 g;g.x=a0.x*x0.x+h.x*x0.y;g.yz=a0.yz*x12.xz+h.yz*x12.yw;return 130.0*dot(m,g);}
+float trailAt(vec2 uv){return texture2D(uTrail,vec2(uv.x,1.0-uv.y)).r;}
+vec2 coverUv(vec2 uv){float sr=uRes.x/uRes.y,vr=uVideoRes.x/uVideoRes.y;vec2 s=sr>vr?vec2(1.0,vr/sr):vec2(sr/vr,1.0);return (uv-0.5)*s+0.5;}
+void main(){vec2 uv=vUv;vec2 asp=vec2(uRes.x/uRes.y,1.0);float t=uTime*0.25;
+vec2 n=vec2(snoise(uv*asp*3.2+vec2(t,-t)),snoise(uv*asp*3.2+vec2(-t,t)+17.0));
+vec2 n2=vec2(snoise(uv*asp*9.0+t*2.0),snoise(uv*asp*9.0-t*2.0+5.0));
+vec2 wuv=uv+n*0.03+n2*0.006;
+float v=trailAt(wuv);float mask=smoothstep(0.42,0.445,v);
+float vg=trailAt(wuv+vec2(-0.008,0.010));float rim=smoothstep(0.33,0.35,vg)*(1.0-mask);
+float e=1.5/uRes.x;vec2 grad=vec2(trailAt(uv+vec2(e*4.0,0.0))-trailAt(uv-vec2(e*4.0,0.0)),trailAt(uv+vec2(0.0,e*4.0))-trailAt(uv-vec2(0.0,e*4.0)));
+vec2 vuv=coverUv(uv+grad*0.06);vuv.y=1.0-vuv.y;
+vec3 vid=mix(texture2D(uVideo,vuv).rgb,texture2D(uVideoNext,vuv).rgb,uMix);
+vec3 fb=mix(vec3(0.10,0.25,1.0),vec3(1.0,0.15,0.6),smoothstep(0.1,0.6,uv.x+n.x*0.2));
+fb=mix(fb,vec3(1.0,0.55,0.1),smoothstep(0.55,0.95,uv.x+n.y*0.2));
+vid=mix(fb,vid,uHasVideo);vid=pow(vid,vec3(0.92))*1.06;
+vec2 tuv=vec2(uv.x,1.0-uv.y);float txt=texture2D(uText,tuv-uTextOff).a;float txt2=texture2D(uText,tuv-uTextOff*2.2).a;
+vid=mix(vid,vec3(1.0),max(txt,txt2*0.35));
+vec3 rimCol=vec3(0.86,0.86,0.90);float alpha=mask+rim*0.55;vec3 color=vid*mask+rimCol*rim*0.55;
+gl_FragColor=vec4(color,alpha);}`;
+function sh(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))console.warn(gl.getShaderInfoLog(s));return s;}
+function mkTex(unit){const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([0,0,0,255]));return t;}
+if(gl){
+  prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);gl.useProgram(prog);
+  const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]),gl.STATIC_DRAW);
+  const loc=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  ['uTrail','uVideo','uVideoNext','uMix','uRes','uVideoRes','uTime','uHasVideo','uText','uTextOff'].forEach(k=>U[k]=gl.getUniformLocation(prog,k));
+  tex=[mkTex(0),mkTex(1),mkTex(2),mkTex(3)];
+  gl.uniform1i(U.uTrail,0);gl.uniform1i(U.uVideo,1);gl.uniform1i(U.uText,2);gl.uniform1i(U.uVideoNext,3);
+}
+/* video loop by crossfade */
+function playAll(){vids[cur].play().catch(()=>{});}
+vids.forEach(v=>v.addEventListener('playing',()=>{hasVideo=1;},{once:true}));
+function stepVideo(){
+  const A=vids[cur],B=vids[1-cur],d=A.duration;
+  if(!d||isNaN(d))return;
+  if(A.currentTime>=d-1.4||A.ended){
+    if(B.paused){B.currentTime=0;B.play().catch(()=>{});}
+    mix=Math.min(1,(A.currentTime-(d-1.4))/1.4);
+    if(A.ended||mix>=1){A.pause();cur=1-cur;mix=0;}
+  }
+}
+/* pointer */
+let mx=0,my=0,px=0,py=0,active=false,fresh=true,vx=0,vy=0,phase=0,offX=0,offY=0,drops=[];
+function move(x,y){const r=hero.getBoundingClientRect();mx=x-r.left;my=y-r.top;if(!active){active=true;fresh=true;}}
+window.addEventListener('pointermove',e=>{cursor.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;if(heroOn&&e.pointerType!=='touch')move(e.clientX,e.clientY);});
+hero.addEventListener('pointerdown',e=>{move(e.clientX,e.clientY);playAll();if(vids[1-cur].paused&&mix>0)vids[1-cur].play().catch(()=>{});},{passive:true});
+hero.addEventListener('touchmove',e=>{const t=e.touches[0];if(t)move(t.clientX,t.clientY);},{passive:true});
+hero.addEventListener('touchstart',e=>{const t=e.touches[0];if(t)move(t.clientX,t.clientY);},{passive:true});
+hero.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')active=false;});
+hero.addEventListener('touchend',()=>{active=false;});
+document.querySelectorAll('.pill,.nav a').forEach(el=>{el.addEventListener('pointerenter',()=>cursor.classList.add('big'));el.addEventListener('pointerleave',()=>cursor.classList.remove('big'));});
+let last=performance.now(),t0=last;
+function frame(now){
+  if(!heroOn){last=now;return;}
+  requestAnimationFrame(frame);
+  const dt=Math.min(48,now-last)/16.667;last=now;
+  tctx.globalCompositeOperation='source-over';tctx.fillStyle=`rgba(0,0,0,${0.022*dt})`;tctx.fillRect(0,0,trail.width,trail.height);tctx.globalCompositeOperation='lighter';
+  phase+=0.03*dt;
+  if(active){
+    if(fresh){px=mx;py=my;fresh=false;}
+    const dx=mx-px,dy=my-py,dist=Math.hypot(dx,dy);
+    vx+=(dx-vx)*.25;vy+=(dy-vy)*.25;const speed=Math.hypot(vx,vy);
+    const base=Math.min(W,H)*0.075,rad=base+Math.min(speed,60)*1.6+Math.sin(phase*2.3)*base*0.15;
+    const steps=Math.max(1,Math.ceil(dist/(rad*0.25)));
+    for(let i=1;i<=steps;i++){const k=i/steps;stamp(px+dx*k,py+dy*k,rad,0.22);}
+    if(dist<0.5)stamp(mx,my,base*1.1,0.06);
+    if(speed>8&&Math.random()<0.12*dt){const ang=Math.atan2(vy,vx)+Math.PI+(Math.random()-.5)*2.2,sp=1+Math.random()*2;
+      drops.push({x:mx+Math.cos(ang)*rad*1.3,y:my+Math.sin(ang)*rad*1.3,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp,r:base*(0.18+Math.random()*0.25),life:1});}
+    px=mx;py=my;
+  }else{vx*=.9;vy*=.9;}
+  for(let i=drops.length-1;i>=0;i--){const d=drops[i];d.x+=d.vx*dt;d.y+=d.vy*dt;d.vx*=.96;d.vy*=.96;d.life-=0.012*dt;stamp(d.x,d.y,d.r,0.35*Math.max(0,d.life));if(d.life<=0)drops.splice(i,1);}
+  offX+=(vx*0.35-offX)*0.12;offY+=(vy*0.12-offY)*0.12;
+  stepVideo();
+  if(!gl)return;
+  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex[0]);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,trail);
+  const A=vids[cur],B=vids[1-cur];
+  if(hasVideo){try{if(A.readyState>=2){gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tex[1]);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,A);}
+    if(mix>0&&B.readyState>=2){gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,tex[3]);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,B);}}catch(err){hasVideo=0;}}
+  gl.uniform1f(U.uMix,mix);gl.uniform2f(U.uRes,canvas.width,canvas.height);
+  gl.uniform2f(U.uVideoRes,A.videoWidth||16,A.videoHeight||9);gl.uniform1f(U.uTime,(now-t0)/1000);gl.uniform1f(U.uHasVideo,hasVideo);
+  gl.uniform2f(U.uTextOff,offX/W,offY/H);
+  gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLES,0,6);
+}
+window.addEventListener('resize',resize);
+resize();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(resize);
+playAll();
+window.addEventListener('pointerdown',playAll,{once:true});
+requestAnimationFrame(frame);
+window.heroCtl={show(){if(!heroOn){heroOn=true;hero.style.display='';cursor.style.display='';resize();playAll();last=performance.now();requestAnimationFrame(frame);}},hide(){heroOn=false;hero.style.display='none';vids.forEach(v=>v.pause());cursor.style.display='none';}};
+}
+</script>
+<script>
+{
+/* ================= APP ================= */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ds=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const pd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d);};
+const TODAY=ds(new Date());
+const KEY='pratigya.v1';
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+S=Object.assign({name:'',start:TODAY,target:'2027-09-30',done:{},tasks:{},focus:{},why:{},vow:null,rules:{},key:'',model:'gemini-flash-latest',remind:'21:00',seen:{}},S||{});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const ALL=PHASES.flatMap((p,pi)=>p.L.map((l,li)=>({...l,id:p.id+'-'+li,pi})));
+const app=$('#app'),view=$('#view'),tabs=$('#tabs'),sheet=$('#sheet'),shade=$('#shade'),sb=$('#sheetBody');
+const days=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const curPhase=()=>{let i=PHASES.findIndex(p=>TODAY>=p.from&&TODAY<=p.to);if(i<0)i=TODAY<PHASES[0].from?0:PHASES.length-1;return i;};
+const lineOfDay=()=>LINES[days('2026-01-01',TODAY)%LINES.length];
+const drillOfDay=()=>days('2026-01-01',TODAY)%DRILLS.length;
+const mins=()=>Object.values(S.focus).reduce((a,b)=>a+b,0);
+function streak(){let n=0,d=new Date();if(!S.focus[ds(d)])d.setDate(d.getDate()-1);while(S.focus[ds(d)]){n++;d.setDate(d.getDate()-1);}return n;}
+function nextLesson(){const pi=curPhase();return ALL.find(l=>l.pi===pi&&!S.done[l.id])||ALL.find(l=>!S.done[l.id])||ALL[ALL.length-1];}
+const icon={chev:'<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg>',gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6a7 7 0 0 0 0 2.4l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg>',home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg>'};
+
+/* ---------- sheet ---------- */
+let sheetOpen=false;
+function openSheet(html){sb.innerHTML=html;sheet.scrollTop=0;sheet.classList.add('on');shade.classList.add('on');if(!sheetOpen){sheetOpen=true;history.pushState(null,'','#'+route()+'-open');}}
+function closeSheet(fromHash){if(!sheetOpen)return;sheetOpen=false;sheet.classList.remove('on');shade.classList.remove('on');if(!fromHash)history.back();}
+shade.addEventListener('click',()=>closeSheet());
+const route=()=>(location.hash.slice(1)||'').replace(/-open$/,'');
+
+/* ---------- views ---------- */
+const V={};
+V.today=()=>{
+  const p=PHASES[curPhase()],dl=days(TODAY,S.target),dn=days(S.start,TODAY)+1,nl=nextLesson(),di=drillOfDay();
+  const tk=S.tasks[TODAY]||{};
+  const items=[['lesson','Learn: '+nl.t,`data-lesson="${nl.id}"`],['drill','Drill: '+DRILLS[di].t,`data-drill="${di}"`],['cards','Flashcards: 5 quick ones','data-cards="1"'],['focus','One 50-minute focus block','data-focusjump="1"']];
+  const doneN=items.filter(i=>tk[i[0]]).length;
+  return `<style>
+.hcard{border-radius:26px;padding:22px;color:#fff;background:radial-gradient(120% 90% at 0% 0%,#2340ff 0,transparent 60%),radial-gradient(90% 90% at 100% 20%,#ff2d8a 0,transparent 60%),radial-gradient(90% 90% at 60% 110%,#ff7a1a 0,transparent 60%),#0d0d0d;min-height:230px;display:flex;flex-direction:column;justify-content:space-between}
+.hcard .n{font-size:84px;font-weight:900;letter-spacing:-.05em;line-height:.9}
+.hcard .q{font-size:17px;font-weight:600;max-width:30ch}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:var(--card);border-radius:18px;padding:14px}
+.stat b{display:block;font-size:26px;font-weight:900;letter-spacing:-.03em}
+.timer{display:grid;place-items:center;position:relative;margin:8px auto;width:220px;height:220px}
+.timer svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.timer .tt{font-size:52px;font-weight:900;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.presets{display:flex;gap:8px;justify-content:center;margin:6px 0 12px}
+.presets button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--aink);font:700 14px "Inter Tight",sans-serif;cursor:pointer}
+.presets button.on{background:var(--aink);color:var(--abg);border-color:var(--aink)}
+</style>
+<div class="top"><div><div class="sub">${new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'})}</div><div class="big">${S.name?'Hi '+esc(S.name.split(' ')[0]):'Today'}</div></div>
+<div style="display:flex;gap:8px"><button class="ico" id="homeBtn" aria-label="Back to the ink screen">${icon.home}</button><button class="ico" id="setBtn" aria-label="Settings">${icon.gear}</button></div></div>
+<div class="hcard"><div><div style="font-size:13px;font-weight:700;opacity:.85">Phase ${curPhase()} · ${p.name} — ${p.en}</div><div class="q" style="margin-top:6px">${esc(lineOfDay())}</div></div>
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:10px"><div><div class="n">${Math.max(0,dl)}</div><div style="font-weight:700">days to your offer target</div></div><div style="text-align:right;font-weight:700;opacity:.9">Day ${Math.max(1,dn)}<br>of the vow</div></div></div>
+<div class="stats" style="margin-top:12px"><div class="stat"><b>${streak()}</b><span class="lbl">day streak</span></div><div class="stat"><b>${(mins()/60).toFixed(1)}</b><span class="lbl">hours focused</span></div><div class="stat"><b>${Math.round(Object.keys(S.done).length/ALL.length*100)}%</b><span class="lbl">path done</span></div></div>
+<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><div class="h3">Today's 4</div><span class="tag">${doneN}/4</span></div>
+${items.map(i=>`<div class="row" style="cursor:default"><button class="chk ${tk[i[0]]?'on':''}" data-task="${i[0]}" aria-label="Mark done" style="background:${tk[i[0]]?'':'none'};cursor:pointer"></button><button class="row" style="border:0;padding:0" ${i[2]}><span class="t">${esc(i[1])}</span>${icon.chev}</button></div>`).join('')}</div>
+<div class="card" id="focusCard"><div class="h3">Focus block</div><div class="small">Phone face down. Reels can wait; this can't.</div>
+<div class="timer"><svg viewBox="0 0 220 220"><circle cx="110" cy="110" r="100" fill="none" stroke="var(--soft)" stroke-width="12"/><circle id="ring" cx="110" cy="110" r="100" fill="none" stroke="var(--aink)" stroke-width="12" stroke-linecap="round" stroke-dasharray="628.3" stroke-dashoffset="0"/></svg><div class="tt" id="tt">50:00</div></div>
+<div class="presets">${[25,50,90].map(m=>`<button data-preset="${m}" class="${T.len===m*60?'on':''}">${m} min</button>`).join('')}</div>
+<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn" id="tGo">Start</button><button class="btn ghost" id="tReset">Reset</button></div></div>
+<button class="btn" id="urge" style="width:100%;margin:6px 0 12px;min-height:54px;background:var(--pink);color:#fff">Urge to scroll? Tap here instead</button>`;
+};
+V.path=()=>{
+  const cp=curPhase();
+  return `<style>.ph{display:flex;gap:14px}.ph .dot{width:14px;flex:none;display:flex;flex-direction:column;align-items:center}.ph .dot i{width:14px;height:14px;border-radius:50%;border:3px solid var(--aink);background:var(--abg);margin-top:22px}.ph .dot i.now{background:var(--pink);border-color:var(--pink)}.ph .dot i.full{background:var(--aink)}.ph .dot s{flex:1;width:2px;background:var(--line);text-decoration:none}.ph .card{flex:1}</style>
+<div class="top"><div><div class="sub">Shunya → Sakar · Dec 2026 to Dec 2027</div><div class="big">Your path</div></div></div>
+<div class="card"><div style="display:flex;justify-content:space-between"><span class="lbl">Overall</span><span class="lbl">${Object.keys(S.done).length}/${ALL.length} lessons</span></div><div class="bar" style="margin-top:8px"><i style="width:${Object.keys(S.done).length/ALL.length*100}%"></i></div></div>
+${PHASES.map((p,i)=>{const ls=ALL.filter(l=>l.pi===i),dn=ls.filter(l=>S.done[l.id]).length,full=dn===ls.length;
+return `<div class="ph"><div class="dot"><i class="${i===cp?'now':full?'full':''}"></i><s></s></div><details class="card" ${i===cp?'open':''}><summary style="list-style:none;cursor:pointer"><div class="lbl">${i}. ${fmt(p.from)} – ${fmt(p.to)}${i===cp?' · now':''}</div><div class="h3" style="margin-top:2px">${p.name} <span style="color:var(--mut);font-weight:600">· ${p.en}</span></div><div class="small" style="margin:4px 0 10px">${esc(p.goal)}</div><div class="bar"><i style="width:${dn/ls.length*100}%"></i></div></summary>
+${ls.map(l=>`<button class="row" data-lesson="${l.id}"><span class="chk ${S.done[l.id]?'on':''}"></span><span class="t">${esc(l.t)}</span>${icon.chev}</button>`).join('')}</details></div>`}).join('')}`;
+};
+function fmt(s){return pd(s).toLocaleDateString('en-IN',{day:'numeric',month:'short'})}
+let seg='interview';
+V.drills=()=>{
+  const total=COMPANIES.reduce((a,c)=>a+c.n.length,0);
+  let body='';
+  if(seg==='interview')body=`<div class="small" style="margin:8px 0">Answer out loud first. Then reveal worst → average → best.</div>`+DRILLS.map((d,i)=>`<button class="card row" style="padding:16px 18px;border:0;background:var(--card)" data-drill="${i}"><span class="t"><span class="tag" style="margin-bottom:6px">${d.tag}</span><br>${esc(d.t)}</span>${S.seen['d'+i]?'<span class="chk on"></span>':icon.chev}</button>`).join('');
+  if(seg==='debug')body=`<div class="card" style="background:var(--aink);color:var(--abg)"><div class="h3">The debug method</div><pre style="background:transparent;color:inherit;padding:8px 0;white-space:pre-wrap">1 Reproduce   — get the exact failing run
+2 Diff        — what changed? code · data · config · infra
+3 Observe     — logs, metrics, Spark UI, query plan
+4 Hypothesise — one cause at a time
+5 Smallest fix — change one thing, verify
+6 Prevent     — test, alert, contract
+7 Write it up — this becomes an interview story</pre></div>`+DEBUG.map((d,i)=>`<button class="card row" style="padding:16px 18px;border:0;background:var(--card)" data-debug="${i}"><span class="t">${esc(d.t)}<br><span class="small">${esc(d.sym)}</span></span>${icon.chev}</button>`).join('');
+  if(seg==='companies')body=`<div class="small" style="margin:8px 0">${total} companies hiring senior data engineers, grouped by what their loops usually lean on. Treat the focus notes as a starting point and confirm the format with each recruiter.</div>`+COMPANIES.map(c=>`<div class="card"><div class="h3">${esc(c.g)}</div><div class="small" style="margin:4px 0 10px">${esc(c.f)}</div><div style="display:flex;flex-wrap:wrap;gap:6px">${c.n.map(n=>`<span class="tag" style="color:var(--aink)">${esc(n)}</span>`).join('')}</div></div>`).join('');
+  if(seg==='cards'){const i=fc%CARDS.length;body=`<style>.fcard{min-height:240px;display:flex;flex-direction:column;justify-content:center;text-align:center;cursor:pointer;font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.25}</style><div class="small" style="margin:8px 0">Card ${i+1} of ${CARDS.length}. Tap to flip.</div><button class="card fcard" id="fc" style="width:100%;border:0;color:inherit">${esc(fcFlip?CARDS[i][1]:CARDS[i][0])}<span class="small" style="margin-top:12px;font-weight:600">${fcFlip?'Answer':'Question'}</span></button><div style="display:flex;gap:10px"><button class="btn ghost" id="fcPrev" style="flex:1">Previous</button><button class="btn" id="fcNext" style="flex:1">Next</button></div>`;}
+  return `<div class="top"><div><div class="sub">Worst to best, every scenario</div><div class="big">Drills</div></div></div>
+<div class="seg" role="tablist">${[['interview','Interview'],['debug','Debug'],['cards','Flashcards'],['companies','Companies']].map(s=>`<button data-seg="${s[0]}" class="${seg===s[0]?'on':''}">${s[1]}</button>`).join('')}</div>${body}`;
+};
+let fc=0,fcFlip=false;
+let mode='mock',topic='Spark',chat=[];
+const MODES={mock:'Mock interview',zero:'Teach from zero',debug:'Debug my error',grade:'Grade my answer',resume:'Resume bullet'};
+V.coach=()=>`<style>.msg{padding:12px 14px;border-radius:18px;margin:8px 0;max-width:92%;white-space:pre-wrap;overflow-wrap:anywhere}.msg.u{background:var(--aink);color:var(--abg);margin-left:auto}.msg.m{background:var(--card)}.msg pre{white-space:pre;background:var(--soft);color:var(--aink)}</style>
+<div class="top"><div><div class="sub">Gemini, on your own key</div><div class="big">Coach</div></div><button class="ico" id="setBtn" aria-label="Settings">${icon.gear}</button></div>
+<div class="seg">${Object.entries(MODES).map(([k,v])=>`<button data-mode="${k}" class="${mode===k?'on':''}">${v}</button>`).join('')}</div>
+${mode==='mock'?`<select id="topic" style="margin:8px 0">${['SQL','Spark','Kafka & streaming','BigQuery & GCP','Data modeling','Data system design','AI, RAG & LLM pipelines','Behavioral (STAR)'].map(t=>`<option ${t===topic?'selected':''}>${t}</option>`).join('')}</select>`:''}
+${S.key?'':`<div class="card"><div class="h3">Add your Gemini API key</div><div class="small" style="margin:6px 0 10px">Make a free key in Google AI Studio (aistudio.google.com → Get API key) and paste it into Settings. It stays only on this phone.</div><button class="btn" id="setBtn2">Open settings</button></div>`}
+<div id="chat">${chat.map(m=>`<div class="msg ${m.role==='user'?'u':'m'}">${m.role==='user'?esc(m.text):md(m.text)}</div>`).join('')||`<div class="small" style="margin:10px 0">${{mock:'Press Send with an empty box and the coach asks you the first question.',zero:'Type any concept, like "Spark shuffle" or "watermarks".',debug:'Paste the error, stack trace or symptom, and say where it runs.',grade:'Paste the question, then your answer.',resume:'Paste one resume bullet; it comes back stronger, with blanks where you need real numbers.'}[mode]}</div>`}</div>
+<div style="position:sticky;bottom:calc(80px + env(safe-area-inset-bottom));background:var(--abg);padding:8px 0"><textarea id="q" placeholder="Type here…" style="min-height:70px"></textarea><div style="display:flex;gap:8px;margin-top:8px"><button class="btn" id="send" style="flex:1">Send</button><button class="btn ghost" id="clear">New chat</button></div></div>`;
+V.why=()=>`<style>.vow{border-radius:26px;padding:24px;background:var(--aink);color:var(--abg)}.vow p{font-size:19px;font-weight:600;line-height:1.45}</style>
+<div class="top"><div><div class="sub">Write it. Read it when the thumb itches.</div><div class="big">Why</div></div></div>
+<div class="vow"><div class="lbl" style="color:inherit;opacity:.7">Pratigya</div><p style="margin-top:8px">I, <b>${esc(S.name||'_____')}</b>, promise myself that in 2027 I will study 2 focused hours a day, 5 days a week; keep reels out of my focus blocks; do one mock every week; and not quit after a rejection. I will switch, and I will deserve it.</p>
+${S.vow?`<div style="margin-top:14px;font-weight:700">Signed on ${pd(S.vow).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})} ✓</div>`:`<button class="btn" id="sign" style="margin-top:14px;background:var(--abg);color:var(--aink)">Sign the vow</button>`}</div>
+<div class="card"><div class="h3">The interview with yourself</div><div class="small" style="margin:4px 0 8px">The panel that matters most asks first. Answer honestly; nobody else sees this.</div>
+${WHYQ.map(([k,q])=>`<div class="sec"><label for="w-${k}" style="font-weight:700;display:block;margin-bottom:6px">${esc(q)}</label><textarea id="w-${k}" data-why="${k}">${esc(S.why[k]||'')}</textarea></div>`).join('')}</div>
+<div class="card"><div class="h3">Reels rules</div><div class="small" style="margin:4px 0 4px">Tick the ones you commit to.</div>
+${RULES.map((r,i)=>`<button class="row" data-rule="${i}"><span class="chk ${S.rules[i]?'on':''}"></span><span class="t" style="font-weight:500">${esc(r)}</span></button>`).join('')}</div>
+<div class="card"><div class="h3">Lines for the low days</div>${LINES.map(l=>`<p style="padding:10px 0;border-top:1px solid var(--line);font-weight:600">${esc(l)}</p>`).join('')}</div>`;
+
+/* ---------- markdown-lite ---------- */
+function md(t){const parts=String(t).split(/```[a-z]*\n?/);return parts.map((p,i)=>i%2?`<pre>${esc(p)}</pre>`:esc(p).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'<code>$1</code>').replace(/^#{1,4} (.*)$/gm,'<b>$1</b>')).join('');}
+
+/* ---------- sheets ---------- */
+function lessonSheet(id){const l=ALL.find(x=>x.id===id);if(!l)return;const p=PHASES[l.pi];
+openSheet(`<div class="lbl">${p.name} · ${p.en}</div><div class="big" style="font-size:30px;margin-top:4px">${esc(l.t)}</div>
+<div class="sec"><h4>Shunya se — from zero</h4><p>${esc(l.z)}</p></div>
+${l.d?`<pre>${esc(l.d)}</pre>`:''}${l.c?`<div style="margin-top:12px"><button class="btn ghost" data-copy style="min-height:36px;padding:0 14px;font-size:13px">Copy code</button><pre>${esc(l.c)}</pre></div>`:''}
+<div class="sec"><h4>Senior lens</h4><p>${esc(l.s)}</p></div>
+${l.q?`<div class="sec"><h4>They will ask</h4><p style="font-weight:700">${esc(l.q)}</p></div>`:''}
+${l.x?`<div class="sec"><h4>The trap</h4><p>${esc(l.x)}</p></div>`:''}
+<div style="display:flex;gap:10px;margin-top:22px;flex-wrap:wrap"><button class="btn" data-learn="${l.id}" style="flex:1">${S.done[l.id]?'Learned ✓':'Mark as learned'}</button><button class="btn ghost" data-ask="zero" data-text="${esc('Teach me from zero, then at senior level: '+l.t)}" style="flex:1">Ask Coach</button></div>`);}
+function drillSheet(i){const d=DRILLS[i];S.seen['d'+i]=1;save();
+openSheet(`<span class="tag">${d.tag}</span><div class="h3" style="font-size:24px;margin-top:8px">${esc(d.t)}</div><div class="small" style="margin-top:6px">Say your answer out loud first. Then reveal.</div>
+<div id="reveals"><button class="btn ghost" data-rv="w" style="width:100%;margin-top:14px">Reveal the worst answer</button></div>`);
+sb._d=d;}
+function reveal(k){const d=sb._d,box=$('#reveals');const map={w:['w','Worst',d.w,'a','Reveal the average answer'],a:['a','Average',d.a,'b','Reveal the best answer'],b:['b','Best',d.b]};const m=map[k];
+box.querySelector('[data-rv]')?.remove();box.insertAdjacentHTML('beforeend',`<div class="ans ${m[0]}"><b>${m[1]}</b>${esc(m[2])}</div>`+(m[3]?`<button class="btn ghost" data-rv="${m[3]}" style="width:100%">${m[4]}</button>`:`<div class="sec"><h4>Why the best wins</h4><p>${esc(d.y)}</p></div><button class="btn" data-ask="grade" data-text="${esc('Question: '+d.t+'\nMy answer: ')}" style="width:100%;margin-top:14px">Practise this with the Coach</button>`));}
+function debugSheet(i){const d=DEBUG[i];openSheet(`<div class="lbl">Debug playbook</div><div class="big" style="font-size:28px;margin-top:4px">${esc(d.t)}</div>
+<div class="sec"><h4>Symptom</h4><p>${esc(d.sym)}</p></div><div class="sec"><h4>Check first</h4>${d.chk.map((c,j)=>`<p style="padding:8px 0;border-top:1px solid var(--line)"><b>${j+1}.</b> ${esc(c)}</p>`).join('')}</div>
+<div class="sec"><h4>Usual cause</h4><p>${esc(d.cause)}</p></div><div class="sec"><h4>Fix</h4><p>${esc(d.fix)}</p></div><div class="sec"><h4>Prevent it</h4><p>${esc(d.prev)}</p></div>
+<button class="btn ghost" data-ask="debug" data-text="${esc('I hit this: '+d.t+'. Context: ')}" style="width:100%;margin-top:20px">Debug a real one with the Coach</button>`);}
+function settingsSheet(){const isA=!!window.Android;openSheet(`<div class="big" style="font-size:30px">Settings</div>
+<div class="sec"><label class="lbl" for="sName">Your name (for the vow)</label><input id="sName" value="${esc(S.name)}"></div>
+<div class="sec"><label class="lbl" for="sStart">Vow start date</label><input id="sStart" type="date" value="${esc(S.start)}"></div>
+<div class="sec"><label class="lbl" for="sTarget">Offer target date</label><input id="sTarget" type="date" value="${esc(S.target)}"></div>
+<div class="sec"><label class="lbl" for="sKey">Gemini API key (stored only on this device)</label><input id="sKey" type="password" autocomplete="off" value="${esc(S.key)}" placeholder="Paste from Google AI Studio"></div>
+<div class="sec"><label class="lbl" for="sModel">Gemini model</label><input id="sModel" value="${esc(S.model)}"><div class="small" style="margin-top:4px">"gemini-flash-latest" follows Google's current Flash model. You can also type a specific one, like gemini-3.8-flash.</div></div>
+${isA?`<div class="sec"><label class="lbl" for="sRem">Daily study reminder</label><input id="sRem" type="time" value="${esc(S.remind)}"></div>`:''}
+<div class="sec"><label class="lbl">Theme</label><div class="seg">${[['','Auto'],['light','Light'],['dark','Dark']].map(t=>`<button data-theme-set="${t[0]}" class="${(S.theme||'')===t[0]?'on':''}">${t[1]}</button>`).join('')}</div></div>
+<div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap"><button class="btn" id="sSave" style="flex:1">Save</button><button class="btn ghost" id="sExport" style="flex:1">Copy backup</button></div>
+<div class="sec"><label class="lbl" for="sImport">Restore from a backup</label><textarea id="sImport" placeholder="Paste a backup here"></textarea><button class="btn ghost" id="sDoImport" style="margin-top:8px">Restore</button></div>`);}
+function urgeSheet(){const why=S.why.why||S.why.who;const c=CARDS[Math.floor(Math.random()*CARDS.length)];
+openSheet(`<style>.breath{width:180px;height:180px;border-radius:50%;margin:24px auto;background:radial-gradient(circle at 30% 30%,#2340ff,#ff2d8a 60%,#ff7a1a);animation:br 14s ease-in-out infinite;display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px}@keyframes br{0%{transform:scale(.6)}29%{transform:scale(1)}57%{transform:scale(1)}100%{transform:scale(.6)}}</style>
+<div class="big" style="font-size:30px;text-align:center">Pause. 3 breaths.</div><div class="small" style="text-align:center">In 4 · hold 4 · out 6. The urge peaks and passes in about a minute.</div>
+<div class="breath" id="br">Breathe</div>
+${why?`<div class="card"><div class="lbl">You wrote</div><p style="font-weight:700;margin-top:4px">${esc(why)}</p></div>`:`<div class="card"><p style="font-weight:700">${esc(lineOfDay())}</p></div>`}
+<div class="card"><div class="lbl">One flashcard instead of one reel</div><p style="font-weight:800;margin-top:4px">${esc(c[0])}</p><details style="margin-top:8px"><summary style="cursor:pointer;color:var(--mut)">Show answer</summary><p style="margin-top:6px">${esc(c[1])}</p></details></div>
+<button class="btn" id="urgeGo" style="width:100%;margin-top:8px">Back to focus</button>`);
+let s=0;const lab=['Breathe in','Hold','Breathe out'],dur=[4,4,6];let k=0,el=$('#br');(function tick(){if(!el||!document.body.contains(el))return;el.textContent=lab[k];setTimeout(()=>{k=(k+1)%3;tick();},dur[k]*1000);})();}
+
+/* ---------- timer ---------- */
+const T={len:3000,left:3000,run:false,end:0,h:null};
+function tDraw(){const tt=$('#tt'),ring=$('#ring');if(!tt)return;tt.textContent=`${pad(Math.floor(T.left/60))}:${pad(T.left%60)}`;ring.setAttribute('stroke-dashoffset',628.3*(1-T.left/T.len));const g=$('#tGo');if(g)g.textContent=T.run?'Pause':(T.left<T.len?'Resume':'Start');}
+let wake=null;
+function tTick(){T.left=Math.max(0,Math.round((T.end-Date.now())/1000));tDraw();if(T.left<=0){tStop();const m=Math.round(T.len/60);S.focus[TODAY]=(S.focus[TODAY]||0)+m;(S.tasks[TODAY]=S.tasks[TODAY]||{}).focus=1;save();try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}T.left=T.len;if(window.Android&&Android.notify)Android.notify('Focus block done','+'+m+' minutes. One more?');render();}}
+function tStart(){T.run=true;T.end=Date.now()+T.left*1000;T.h=setInterval(tTick,500);try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(w=>wake=w).catch(()=>{})}catch(e){}tDraw();}
+function tStop(){T.run=false;clearInterval(T.h);try{wake&&wake.release()}catch(e){}tDraw();}
+
+/* ---------- gemini ---------- */
+function sys(){const who=S.name||'the candidate';const base=`You coach ${who}, a data engineer at a large bank in Bengaluru (GCP, BigQuery, PySpark, Airflow, Kafka, Java) preparing for Senior Data Engineer interviews at top product companies in 2027. Be direct and concrete. Use short sections, small ASCII diagrams when they help, and code blocks for SQL or code. If the user writes in Hinglish, you may reply in simple Hinglish.`;
+return base+' '+({mock:`Act as the interviewer for a Senior Data Engineer loop. Topic: ${topic}. Ask ONE question at a time. When the candidate answers, rate it Worst / Average / Best, list what was missing, give a model Best answer, then ask the next harder question.`,
+zero:'Teach the concept first like to a complete fresher (shunya level, an everyday analogy), then the senior-level view, then one likely interview question with a strong short answer, then one common trap.',
+debug:'Debug the data engineering problem. If key context is missing, ask for it first. Otherwise give: likely causes ranked, the exact checks to run (commands or queries), the fix, and how to prevent it.',
+grade:'Grade the answer to the interview question as Worst / Average / Best for a senior level. Explain why, then rewrite it as a Best answer the candidate can say in about 2 minutes.',
+resume:'Rewrite the resume bullet as action + what was built + scale + measurable result, in under 30 words. Never invent numbers: use placeholders like [X%] or [N TB/day] where a real number is needed. Offer 2 versions.'}[mode]);}
+async function ask(text){
+  if(!S.key){settingsSheet();return;}
+  if(text)chat.push({role:'user',text});
+  else if(mode==='mock'&&!chat.length)chat.push({role:'user',text:'Start the interview. Ask me the first question.'});
+  else return;
+  chat.push({role:'model',text:'Thinking…'});render();scrollEnd();
+  const contents=chat.slice(0,-1).map(m=>({role:m.role==='user'?'user':'model',parts:[{text:m.text}]}));
+  try{
+    const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(S.model||'gemini-flash-latest')}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':S.key},body:JSON.stringify({systemInstruction:{parts:[{text:sys()}]},contents})});
+    const j=await r.json();
+    if(!r.ok)throw new Error((j.error&&j.error.message)||('HTTP '+r.status));
+    chat[chat.length-1].text=(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('')||'(No answer came back. Try again.)';
+  }catch(e){chat[chat.length-1].text='Could not reach Gemini: '+e.message+'\n\nCheck the key and model in Settings and your internet connection. In the claude.ai preview, outside connections are blocked; inside the Android app this works.';}
+  render();scrollEnd();
+}
+const scrollEnd=()=>setTimeout(()=>app.scrollTo({top:app.scrollHeight,behavior:'smooth'}),50);
+
+/* ---------- router ---------- */
+function render(){const r=route();if(!V[r])return;view.innerHTML=V[r]();tabs.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.t===r));if(r==='today')tDraw();}
+function onHash(){const h=location.hash.slice(1);
+  if(sheetOpen&&!h.endsWith('-open'))closeSheet(true);
+  const r=route();
+  if(!V[r]){app.classList.remove('on');tabs.classList.remove('on');heroCtl.show();return;}
+  if(!app.classList.contains('on')){app.classList.add('on');tabs.classList.add('on');setTimeout(()=>heroCtl.hide(),560);}
+  if(!h.endsWith('-open')){render();app.scrollTop=0;}
+}
+window.addEventListener('hashchange',onHash);
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,a');if(!t)return;const D=t.dataset;
+  if(D.lesson)return lessonSheet(D.lesson);
+  if(D.drill!==undefined&&D.drill!=='')return drillSheet(+D.drill);
+  if(D.debug!==undefined)return debugSheet(+D.debug);
+  if(D.rv)return reveal(D.rv);
+  if(D.cards){seg='cards';location.hash='drills';render();return;}
+  if(D.focusjump){$('#focusCard')?.scrollIntoView({behavior:'smooth'});return;}
+  if(D.task){const k=D.task,tk=S.tasks[TODAY]=S.tasks[TODAY]||{};tk[k]=tk[k]?0:1;save();render();return;}
+  if(D.learn){S.done[D.learn]?delete S.done[D.learn]:S.done[D.learn]=TODAY;if(S.done[D.learn]){const tk=S.tasks[TODAY]=S.tasks[TODAY]||{};tk.lesson=1;}save();t.textContent=S.done[D.learn]?'Learned ✓':'Mark as learned';render();return;}
+  if(D.ask){mode=D.ask;chat=[];const txt=D.text;sheetOpen=false;sheet.classList.remove('on');shade.classList.remove('on');history.replaceState(null,'','#'+route());location.hash='coach';setTimeout(()=>{const q=$('#q');if(q){q.value=txt;q.focus();}},80);return;}
+  if(D.copy!==undefined){const code=t.nextElementSibling.textContent;try{navigator.clipboard.writeText(code).then(()=>t.textContent='Copied',()=>t.textContent='Select & copy');}catch(err){t.textContent='Select & copy';}return;}
+  if(D.seg){seg=D.seg;render();return;}
+  if(D.mode){mode=D.mode;chat=[];render();return;}
+  if(D.preset){if(T.run)return;T.len=T.left=+D.preset*60;render();return;}
+  if(D.rule!==undefined){S.rules[D.rule]=!S.rules[D.rule];save();render();return;}
+  if(D.themeSet!==undefined){S.theme=D.themeSet;applyTheme();save();t.parentElement.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===t));return;}
+  switch(t.id){
+    case 'homeBtn':location.hash='';return;
+    case 'setBtn':case 'setBtn2':settingsSheet();return;
+    case 'tGo':T.run?tStop():tStart();return;
+    case 'tReset':tStop();T.left=T.len;tDraw();return;
+    case 'urge':urgeSheet();return;
+    case 'urgeGo':closeSheet();setTimeout(()=>$('#focusCard')?.scrollIntoView({behavior:'smooth'}),400);return;
+    case 'sign':S.vow=TODAY;if(!S.name){settingsSheet();save();return;}save();render();return;
+    case 'fc':fcFlip=!fcFlip;render();return;
+    case 'fcNext':fc=(fc+1)%CARDS.length;fcFlip=false;render();return;
+    case 'fcPrev':fc=(fc-1+CARDS.length)%CARDS.length;fcFlip=false;render();return;
+    case 'send':{const q=$('#q');const v=q.value.trim();q.value='';ask(v);return;}
+    case 'clear':chat=[];render();return;
+    case 'sSave':S.name=$('#sName').value.trim();S.start=$('#sStart').value||S.start;S.target=$('#sTarget').value||S.target;S.key=$('#sKey').value.trim();S.model=$('#sModel').value.trim()||'gemini-flash-latest';
+      if($('#sRem')){S.remind=$('#sRem').value||S.remind;try{const [h,m]=S.remind.split(':').map(Number);Android.scheduleDaily(h,m);}catch(err){}}
+      save();closeSheet();setTimeout(render,50);return;
+    case 'sExport':{const b=JSON.stringify(Object.assign({},S,{key:''}));try{navigator.clipboard.writeText(b).then(()=>t.textContent='Copied (key left out)',()=>{$('#sImport').value=b;t.textContent='Shown below — copy it';});}catch(err){$('#sImport').value=b;}return;}
+    case 'sDoImport':try{const o=JSON.parse($('#sImport').value);const k=S.key;S=Object.assign(S,o);if(!S.key)S.key=k;save();closeSheet();setTimeout(render,50);}catch(err){t.textContent='That backup could not be read';}return;
+  }
+});
+document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.why;if(k){S.why[k]=e.target.value;save();}});
+document.addEventListener('change',e=>{if(e.target.id==='topic'){topic=e.target.value;chat=[];render();}});
+function applyTheme(){if(S.theme)document.documentElement.dataset.theme=S.theme;else delete document.documentElement.dataset.theme;}
+applyTheme();
+if(location.hash.endsWith('-open'))history.replaceState(null,'','#'+route());
+onHash();
+window.appBack=()=>{if(sheetOpen){closeSheet();return true;}if(route()&&V[route()]){location.hash='';return true;}return false;};
+}
+</script>
+</body>
+</html>

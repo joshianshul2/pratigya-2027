@@ -1,0 +1,30 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.anshul.pratigya'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.anshul.pratigya'
+        minSdk 26
+        targetSdk 34
+        versionCode (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
+        versionName "1.0." + (System.getenv('GITHUB_RUN_NUMBER') ?: '0')
+    }
+    signingConfigs {
+        rel {
+            // Fixed key so every new build installs over the old one and keeps your progress.
+            // Keep this repository private.
+            storeFile file('pratigya.jks')
+            storePassword 'cc749b88f6c5dbb432a14357317934ac'
+            keyAlias 'pratigya'
+            keyPassword 'cc749b88f6c5dbb432a14357317934ac'
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.rel
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies { implementation 'androidx.webkit:webkit:1.11.0' }
